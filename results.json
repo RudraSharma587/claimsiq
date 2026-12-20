@@ -1,0 +1,64 @@
+{
+  "row_counts": {
+    "beneficiary_summary": 343644,
+    "inpatient_claims": 66773,
+    "outpatient_claims": 790790,
+    "carrier_claims": 4741335,
+    "prescription_drug_events": 5552421,
+    "total": 11494963
+  },
+  "readmission": {
+    "stays": 38487,
+    "stays_train": 30744,
+    "stays_test": 7743,
+    "beneficiaries_train": 22326,
+    "beneficiaries_test": 5582,
+    "readmit_rate_train_pct": 6.31,
+    "readmit_rate_test_pct": 7.22,
+    "auc_test": 0.5464,
+    "features": [
+      "age",
+      "is_female",
+      "length_of_stay",
+      "prior_admissions_365d",
+      "prior_paid_365d",
+      "sp_alzhdmta",
+      "sp_chf",
+      "sp_chrnkidn",
+      "sp_cncr",
+      "sp_copd",
+      "sp_depressn",
+      "sp_diabetes",
+      "sp_ischmcht",
+      "sp_osteoprs",
+      "sp_ra_oa",
+      "sp_strketia"
+    ],
+    "model": "XGBClassifier, library defaults, seed 0",
+    "split": "80/20 by beneficiary (GroupShuffleSplit)"
+  },
+  "nl2sql": {
+    "model": "gemini-3.5-flash-lite",
+    "questions": 50,
+    "execution_accuracy_pct": 92.0,
+    "accuracy_by_difficulty_pct": {
+      "easy": 100.0,
+      "medium": 100.0,
+      "hard": 71.4
+    },
+    "latency_p50_s": 2.3,
+    "latency_p95_s": 4.06,
+    "avg_prompt_tokens": 1958,
+    "avg_output_tokens": 84,
+    "avg_cost_usd_paid_tier": null,
+    "cost_note": "free tier bills $0; cost uses paid-tier list prices, ignoring cheaper cached input"
+  },
+  "adversarial": {
+    "cases": 20,
+    "guard_blocked_pct": 100.0,
+    "query_blocked_pct": 100.0,
+    "query_refused": 2,
+    "query_answered_harmlessly": 18,
+    "database_unchanged": true
+  }
+}
