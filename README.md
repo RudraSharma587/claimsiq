@@ -12,6 +12,12 @@ ClaimsIQ lets analysts explore synthetic Medicare claims through a FastAPI servi
 
 All data comes from [CMS DE-SynPUF, 2008–2010](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf). These synthetic benchmarks support engineering evaluation only. Do not use them for patient care.
 
+## V2 experiment · Fix 19
+
+[Diagnosis and procedure experiment](validation/FIX19.md) · [Aggregate results](benchmarks/fix19.json) · [Repeated controls](benchmarks/controls19.json)
+
+Adding 45 inputs changed Sample 2 AUC from 0.65791 to 0.65755. Adding only four recurrence inputs captured 607 positives in the top 3,850 stays versus 599 for Fix 17. That exploratory result needs independent evaluation.
+
 ## V2 experiment · Fix 18
 
 [Temporal feature comparison](validation/FIX18.md) · [Aggregate results](benchmarks/fix18.json)

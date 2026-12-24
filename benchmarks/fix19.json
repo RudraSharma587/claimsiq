@@ -1,0 +1,1037 @@
+{
+  "training_samples": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "training_stays": 222516,
+  "evaluation_sample": 2,
+  "parameters": {
+    "iterations": 180,
+    "depth": 4,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 10,
+    "random_seed": 42,
+    "thread_count": 2,
+    "verbose": false,
+    "allow_writing_files": false
+  },
+  "baseline": [
+    "age",
+    "is_female",
+    "length_of_stay",
+    "prior_admissions_365d",
+    "prior_paid_365d",
+    "sp_alzhdmta",
+    "sp_chf",
+    "sp_chrnkidn",
+    "sp_cncr",
+    "sp_copd",
+    "sp_depressn",
+    "sp_diabetes",
+    "sp_ischmcht",
+    "sp_osteoprs",
+    "sp_ra_oa",
+    "sp_strketia",
+    "esrd",
+    "chronic_count",
+    "utilization_days",
+    "diagnosis_count",
+    "procedure_count",
+    "days_since_last_discharge",
+    "prior_outpatient_365d",
+    "prior_outpatient_paid_365d",
+    "prior_carrier_365d",
+    "prior_carrier_paid_365d",
+    "prior_rx_365d",
+    "prior_rx_cost_365d",
+    "prior_year_ip_reimb",
+    "prior_year_op_reimb",
+    "prior_year_car_reimb",
+    "ip_days_since",
+    "ip_count_7",
+    "ip_count_30",
+    "ip_active_days_30",
+    "ip_count_90",
+    "op_days_since",
+    "op_count_7",
+    "op_count_30",
+    "op_active_days_30",
+    "op_count_90",
+    "carrier_days_since",
+    "carrier_count_7",
+    "carrier_count_30",
+    "carrier_active_days_30",
+    "carrier_count_90",
+    "rx_days_since",
+    "rx_count_7",
+    "rx_count_30",
+    "rx_active_days_30",
+    "rx_count_90"
+  ],
+  "families": {
+    "diagnoses": [
+      "dx_250",
+      "dx_272",
+      "dx_401",
+      "dx_403",
+      "dx_410",
+      "dx_414",
+      "dx_427",
+      "dx_428",
+      "dx_434",
+      "dx_486",
+      "dx_491",
+      "dx_496",
+      "dx_518",
+      "dx_584",
+      "dx_585",
+      "dx_599",
+      "dx_715",
+      "dx_780",
+      "dx_786",
+      "dx_V58"
+    ],
+    "burden": [
+      "unique_prefixes",
+      "repeated_prefixes",
+      "persistent_prefixes",
+      "max_days"
+    ],
+    "change": [
+      "new_30",
+      "persistent_30",
+      "inactive_30",
+      "increasing_30"
+    ],
+    "recurrence": [
+      "principal_days",
+      "principal_recent",
+      "principal_gap",
+      "principal_prior_ip"
+    ],
+    "procedures": [
+      "procedure_codes",
+      "procedure_groups",
+      "procedure_days",
+      "recent_procedure_codes",
+      "index_procedures",
+      "index_groups",
+      "index_unseen"
+    ],
+    "interactions": [
+      "chf_chrnkidn",
+      "diabetes_chrnkidn",
+      "chf_copd",
+      "ischmcht_chf",
+      "diabetes_ischmcht",
+      "depressn_copd"
+    ]
+  },
+  "removed": [
+    "days_since_last_discharge",
+    "prior_carrier_paid_365d",
+    "prior_outpatient_paid_365d",
+    "prior_paid_365d"
+  ],
+  "versions": {
+    "duckdb": "2.0.1",
+    "catboost": "1.2.10",
+    "scikit-learn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  },
+  "results": {
+    "baseline": {
+      "stays": 38501,
+      "people": 27785,
+      "auc": 0.6579082306547429,
+      "auc_cluster_percentiles": [
+        0.6462741114999684,
+        0.6690537545708881
+      ],
+      "ap": 0.11990964237635515,
+      "brier": 0.06142426427114154,
+      "observed": 0.06727097997454612,
+      "predicted": 0.06545197424698808,
+      "top_lift": 2.3128013839442407,
+      "deciles": [
+        {
+          "stays": 3851,
+          "observed": 0.02648662685016879,
+          "predicted": 0.03070828453372503
+        },
+        {
+          "stays": 3850,
+          "observed": 0.02961038961038961,
+          "predicted": 0.03768395870994155
+        },
+        {
+          "stays": 3850,
+          "observed": 0.040779220779220776,
+          "predicted": 0.04263932966337478
+        },
+        {
+          "stays": 3850,
+          "observed": 0.0438961038961039,
+          "predicted": 0.04778958196695075
+        },
+        {
+          "stays": 3850,
+          "observed": 0.05688311688311688,
+          "predicted": 0.05358117051565573
+        },
+        {
+          "stays": 3850,
+          "observed": 0.0638961038961039,
+          "predicted": 0.06031803551169163
+        },
+        {
+          "stays": 3850,
+          "observed": 0.07090909090909091,
+          "predicted": 0.06888533164717378
+        },
+        {
+          "stays": 3850,
+          "observed": 0.08441558441558442,
+          "predicted": 0.08090063519139526
+        },
+        {
+          "stays": 3850,
+          "observed": 0.10025974025974026,
+          "predicted": 0.09830136268953726
+        },
+        {
+          "stays": 3850,
+          "observed": 0.15558441558441558,
+          "predicted": 0.13372107637542532
+        }
+      ],
+      "inputs": 51,
+      "reference": "baseline",
+      "delta_auc": 0.0,
+      "paired_interval": [
+        0.0,
+        0.0
+      ],
+      "top_hits": 599
+    },
+    "combined": {
+      "stays": 38501,
+      "people": 27785,
+      "auc": 0.6575538582138232,
+      "auc_cluster_percentiles": [
+        0.645455553487757,
+        0.6694645284269799
+      ],
+      "ap": 0.12114385605980106,
+      "brier": 0.061404207040094486,
+      "observed": 0.06727097997454612,
+      "predicted": 0.06542622604012927,
+      "top_lift": 2.3050791756506044,
+      "deciles": [
+        {
+          "stays": 3851,
+          "observed": 0.025188262788886005,
+          "predicted": 0.029831932723731285
+        },
+        {
+          "stays": 3850,
+          "observed": 0.03168831168831169,
+          "predicted": 0.037140633169664504
+        },
+        {
+          "stays": 3850,
+          "observed": 0.04,
+          "predicted": 0.04239055029433472
+        },
+        {
+          "stays": 3850,
+          "observed": 0.048051948051948054,
+          "predicted": 0.047639587342212096
+        },
+        {
+          "stays": 3850,
+          "observed": 0.051688311688311686,
+          "predicted": 0.05357901813538846
+        },
+        {
+          "stays": 3850,
+          "observed": 0.06337662337662338,
+          "predicted": 0.0603600228712793
+        },
+        {
+          "stays": 3850,
+          "observed": 0.0748051948051948,
+          "predicted": 0.06901315428635192
+        },
+        {
+          "stays": 3850,
+          "observed": 0.08285714285714285,
+          "predicted": 0.08146351146616998
+        },
+        {
+          "stays": 3850,
+          "observed": 0.1,
+          "predicted": 0.09898715976290977
+        },
+        {
+          "stays": 3850,
+          "observed": 0.15506493506493507,
+          "predicted": 0.13386593562024185
+        }
+      ],
+      "inputs": 96,
+      "reference": "baseline",
+      "delta_auc": -0.00035437244091973685,
+      "paired_interval": [
+        -0.002363083415979683,
+        0.0014776008945182888
+      ],
+      "top_hits": 597
+    },
+    "diagnoses": {
+      "stays": 38501,
+      "people": 27785,
+      "auc": 0.6570140745852924,
+      "auc_cluster_percentiles": [
+        0.6453003997450603,
+        0.6683064077488529
+      ],
+      "ap": 0.1208384146032256,
+      "brier": 0.06141066565338629,
+      "observed": 0.06727097997454612,
+      "predicted": 0.06545038836834378,
+      "top_lift": 2.285773654916512,
+      "deciles": [
+        {
+          "stays": 3851,
+          "observed": 0.025188262788886005,
+          "predicted": 0.029542205460218053
+        },
+        {
+          "stays": 3850,
+          "observed": 0.032467532467532464,
+          "predicted": 0.03712972324270686
+        },
+        {
+          "stays": 3850,
+          "observed": 0.0412987012987013,
+          "predicted": 0.042498297609626166
+        },
+        {
+          "stays": 3850,
+          "observed": 0.0438961038961039,
+          "predicted": 0.0478569653640881
+        },
+        {
+          "stays": 3850,
+          "observed": 0.055324675324675325,
+          "predicted": 0.053801322759427866
+        },
+        {
+          "stays": 3850,
+          "observed": 0.06493506493506493,
+          "predicted": 0.06052478296181014
+        },
+        {
+          "stays": 3850,
+          "observed": 0.07064935064935066,
+          "predicted": 0.06919023490925601
+        },
+        {
+          "stays": 3850,
+          "observed": 0.08233766233766233,
+          "predicted": 0.08122908131677258
+        },
+        {
+          "stays": 3850,
+          "observed": 0.10285714285714286,
+          "predicted": 0.09860221906660957
+        },
+        {
+          "stays": 3850,
+          "observed": 0.15376623376623377,
+          "predicted": 0.13413837779367782
+        }
+      ],
+      "inputs": 71,
+      "reference": "baseline",
+      "delta_auc": -0.0008941560694505357,
+      "paired_interval": [
+        -0.002644878092430028,
+        0.0008133149386336319
+      ],
+      "top_hits": 592
+    },
+    "burden": {
+      "stays": 38501,
+      "people": 27785,
+      "auc": 0.6570717998776254,
+      "auc_cluster_percentiles": [
+        0.645375588658161,
+        0.6684675985065579
+      ],
+      "ap": 0.12078253695723487,
+      "brier": 0.06141772030132907,
+      "observed": 0.06727097997454612,
+      "predicted": 0.0654401085958613,
+      "top_lift": 2.2896347590633304,
+      "deciles": [
+        {
+          "stays": 3851,
+          "observed": 0.025707608413399117,
+          "predicted": 0.02995069754483641
+        },
+        {
+          "stays": 3850,
+          "observed": 0.03038961038961039,
+          "predicted": 0.03749641847720203
+        },
+        {
+          "stays": 3850,
+          "observed": 0.04233766233766234,
+          "predicted": 0.04269680234715201
+        },
+        {
+          "stays": 3850,
+          "observed": 0.046753246753246755,
+          "predicted": 0.04780890213423046
+        },
+        {
+          "stays": 3850,
+          "observed": 0.05584415584415584,
+          "predicted": 0.053674675806262985
+        },
+        {
+          "stays": 3850,
+          "observed": 0.05948051948051948,
+          "predicted": 0.06045741029239127
+        },
+        {
+          "stays": 3850,
+          "observed": 0.07142857142857142,
+          "predicted": 0.06931081050469531
+        },
+        {
+          "stays": 3850,
+          "observed": 0.08805194805194805,
+          "predicted": 0.08152226500800819
+        },
+        {
+          "stays": 3850,
+          "observed": 0.0987012987012987,
+          "predicted": 0.0981937199738716
+        },
+        {
+          "stays": 3850,
+          "observed": 0.15402597402597404,
+          "predicted": 0.13329860189880716
+        }
+      ],
+      "inputs": 55,
+      "reference": "baseline",
+      "delta_auc": -0.0008364307771174806,
+      "paired_interval": [
+        -0.0022122737871481555,
+        0.00048377253837050176
+      ],
+      "top_hits": 593
+    },
+    "change": {
+      "stays": 38501,
+      "people": 27785,
+      "auc": 0.6579227668058387,
+      "auc_cluster_percentiles": [
+        0.6466078931279783,
+        0.6696106679116707
+      ],
+      "ap": 0.11994246325375794,
+      "brier": 0.06142390093874042,
+      "observed": 0.06727097997454612,
+      "predicted": 0.06542467989727552,
+      "top_lift": 2.278051446622875,
+      "deciles": [
+        {
+          "stays": 3851,
+          "observed": 0.02544793560114256,
+          "predicted": 0.030325829561492098
+        },
+        {
+          "stays": 3850,
+          "observed": 0.03038961038961039,
+          "predicted": 0.037403232481575774
+        },
+        {
+          "stays": 3850,
+          "observed": 0.04155844155844156,
+          "predicted": 0.04246296569708487
+        },
+        {
+          "stays": 3850,
+          "observed": 0.045714285714285714,
+          "predicted": 0.04781864288489369
+        },
+        {
+          "stays": 3850,
+          "observed": 0.056363636363636366,
+          "predicted": 0.054023975782655526
+        },
+        {
+          "stays": 3850,
+          "observed": 0.06025974025974026,
+          "predicted": 0.06093746051356218
+        },
+        {
+          "stays": 3850,
+          "observed": 0.07402597402597402,
+          "predicted": 0.0695503254910468
+        },
+        {
+          "stays": 3850,
+          "observed": 0.08311688311688312,
+          "predicted": 0.08126076813034369
+        },
+        {
+          "stays": 3850,
+          "observed": 0.1025974025974026,
+          "predicted": 0.09757488105381243
+        },
+        {
+          "stays": 3850,
+          "observed": 0.15324675324675324,
+          "predicted": 0.1328978339607909
+        }
+      ],
+      "inputs": 55,
+      "reference": "baseline",
+      "delta_auc": 1.4536151095811967e-05,
+      "paired_interval": [
+        -0.0011369075812581759,
+        0.0011123885805867204
+      ],
+      "top_hits": 590
+    },
+    "recurrence": {
+      "stays": 38501,
+      "people": 27785,
+      "auc": 0.6569905716072628,
+      "auc_cluster_percentiles": [
+        0.64536924389296,
+        0.6678823911551007
+      ],
+      "ap": 0.11989288346376327,
+      "brier": 0.06143555462877638,
+      "observed": 0.06727097997454612,
+      "predicted": 0.06546899115832497,
+      "top_lift": 2.3436902171187883,
+      "deciles": [
+        {
+          "stays": 3851,
+          "observed": 0.02544793560114256,
+          "predicted": 0.030896985232066347
+        },
+        {
+          "stays": 3850,
+          "observed": 0.03194805194805195,
+          "predicted": 0.037448353835093685
+        },
+        {
+          "stays": 3850,
+          "observed": 0.03844155844155844,
+          "predicted": 0.04245943543188703
+        },
+        {
+          "stays": 3850,
+          "observed": 0.04909090909090909,
+          "predicted": 0.04769350026983234
+        },
+        {
+          "stays": 3850,
+          "observed": 0.054025974025974026,
+          "predicted": 0.05368787714190525
+        },
+        {
+          "stays": 3850,
+          "observed": 0.0612987012987013,
+          "predicted": 0.0606525626377934
+        },
+        {
+          "stays": 3850,
+          "observed": 0.07428571428571429,
+          "predicted": 0.0693750629250966
+        },
+        {
+          "stays": 3850,
+          "observed": 0.08337662337662338,
+          "predicted": 0.08142121184171361
+        },
+        {
+          "stays": 3850,
+          "observed": 0.09714285714285714,
+          "predicted": 0.09814052279108502
+        },
+        {
+          "stays": 3850,
+          "observed": 0.15766233766233767,
+          "predicted": 0.13292337921857528
+        }
+      ],
+      "inputs": 55,
+      "reference": "baseline",
+      "delta_auc": -0.0009176590474800905,
+      "paired_interval": [
+        -0.002193054745793119,
+        0.0002253554155491524
+      ],
+      "top_hits": 607
+    },
+    "procedures": {
+      "stays": 38501,
+      "people": 27785,
+      "auc": 0.657484746986571,
+      "auc_cluster_percentiles": [
+        0.6455995125325399,
+        0.6685170511498753
+      ],
+      "ap": 0.11977235195702227,
+      "brier": 0.06143345881965415,
+      "observed": 0.06727097997454612,
+      "predicted": 0.06542630029107471,
+      "top_lift": 2.3243846963846964,
+      "deciles": [
+        {
+          "stays": 3851,
+          "observed": 0.027525318099195013,
+          "predicted": 0.030903609095962174
+        },
+        {
+          "stays": 3850,
+          "observed": 0.02987012987012987,
+          "predicted": 0.03770049385937186
+        },
+        {
+          "stays": 3850,
+          "observed": 0.03922077922077922,
+          "predicted": 0.04264252993616412
+        },
+        {
+          "stays": 3850,
+          "observed": 0.04727272727272727,
+          "predicted": 0.047866429569167854
+        },
+        {
+          "stays": 3850,
+          "observed": 0.056623376623376624,
+          "predicted": 0.053773899806231006
+        },
+        {
+          "stays": 3850,
+          "observed": 0.061558441558441555,
+          "predicted": 0.060731382578226085
+        },
+        {
+          "stays": 3850,
+          "observed": 0.07116883116883117,
+          "predicted": 0.06923799443511039
+        },
+        {
+          "stays": 3850,
+          "observed": 0.0851948051948052,
+          "predicted": 0.08097392775713697
+        },
+        {
+          "stays": 3850,
+          "observed": 0.09792207792207792,
+          "predicted": 0.09756388315101881
+        },
+        {
+          "stays": 3850,
+          "observed": 0.15636363636363637,
+          "predicted": 0.1328778196551358
+        }
+      ],
+      "inputs": 58,
+      "reference": "baseline",
+      "delta_auc": -0.00042348366817190897,
+      "paired_interval": [
+        -0.0016621500282178099,
+        0.0006892537423599624
+      ],
+      "top_hits": 602
+    },
+    "interactions": {
+      "stays": 38501,
+      "people": 27785,
+      "auc": 0.6574036799900742,
+      "auc_cluster_percentiles": [
+        0.6458239072328308,
+        0.6687743651387873
+      ],
+      "ap": 0.12014861297439128,
+      "brier": 0.06142307751508456,
+      "observed": 0.06727097997454612,
+      "predicted": 0.06548045153370163,
+      "top_lift": 2.2741903424760563,
+      "deciles": [
+        {
+          "stays": 3851,
+          "observed": 0.0270059724746819,
+          "predicted": 0.03081300326205788
+        },
+        {
+          "stays": 3850,
+          "observed": 0.02961038961038961,
+          "predicted": 0.03768708656263076
+        },
+        {
+          "stays": 3850,
+          "observed": 0.039480519480519484,
+          "predicted": 0.042469182237513364
+        },
+        {
+          "stays": 3850,
+          "observed": 0.04909090909090909,
+          "predicted": 0.047520253270650334
+        },
+        {
+          "stays": 3850,
+          "observed": 0.05506493506493507,
+          "predicted": 0.053423256575956174
+        },
+        {
+          "stays": 3850,
+          "observed": 0.0587012987012987,
+          "predicted": 0.060479991963615434
+        },
+        {
+          "stays": 3850,
+          "observed": 0.0722077922077922,
+          "predicted": 0.0693373730759454
+        },
+        {
+          "stays": 3850,
+          "observed": 0.08441558441558442,
+          "predicted": 0.08142119384649336
+        },
+        {
+          "stays": 3850,
+          "observed": 0.10415584415584415,
+          "predicted": 0.09826488061565923
+        },
+        {
+          "stays": 3850,
+          "observed": 0.15298701298701298,
+          "predicted": 0.133397298458513
+        }
+      ],
+      "inputs": 57,
+      "reference": "baseline",
+      "delta_auc": -0.0005045506646687015,
+      "paired_interval": [
+        -0.0015861134131602062,
+        0.0005545374784033302
+      ],
+      "top_hits": 589
+    },
+    "codes_only": {
+      "stays": 38501,
+      "people": 27785,
+      "auc": 0.650684892477101,
+      "auc_cluster_percentiles": [
+        0.6394134716124048,
+        0.662608976511443
+      ],
+      "ap": 0.11824704280948564,
+      "brier": 0.061509730167780774,
+      "observed": 0.06727097997454612,
+      "predicted": 0.06553222228416,
+      "top_lift": 2.239440405154691,
+      "deciles": [
+        {
+          "stays": 3851,
+          "observed": 0.028304336535964685,
+          "predicted": 0.02990146775958927
+        },
+        {
+          "stays": 3850,
+          "observed": 0.03272727272727273,
+          "predicted": 0.03716166775601962
+        },
+        {
+          "stays": 3850,
+          "observed": 0.04363636363636364,
+          "predicted": 0.042379352891503484
+        },
+        {
+          "stays": 3850,
+          "observed": 0.04285714285714286,
+          "predicted": 0.04787961142046161
+        },
+        {
+          "stays": 3850,
+          "observed": 0.058961038961038964,
+          "predicted": 0.05410783325678942
+        },
+        {
+          "stays": 3850,
+          "observed": 0.0612987012987013,
+          "predicted": 0.06129821086854416
+        },
+        {
+          "stays": 3850,
+          "observed": 0.07064935064935066,
+          "predicted": 0.07024614297888421
+        },
+        {
+          "stays": 3850,
+          "observed": 0.08727272727272728,
+          "predicted": 0.08202269801033919
+        },
+        {
+          "stays": 3850,
+          "observed": 0.09636363636363636,
+          "predicted": 0.09816516531192811
+        },
+        {
+          "stays": 3850,
+          "observed": 0.15064935064935064,
+          "predicted": 0.132169327328976
+        }
+      ],
+      "inputs": 45,
+      "reference": "baseline",
+      "delta_auc": -0.007223338177641869,
+      "paired_interval": [
+        -0.010818157313526727,
+        -0.004016795316516185
+      ],
+      "top_hits": 580
+    },
+    "shuffled_labels": {
+      "stays": 38501,
+      "people": 27785,
+      "auc": 0.6003583397780162,
+      "auc_cluster_percentiles": [
+        0.5878716268611369,
+        0.6124110015016675
+      ],
+      "ap": 0.09953576728606034,
+      "brier": 0.06266046262812659,
+      "observed": 0.06727097997454612,
+      "predicted": 0.06515848670059166,
+      "top_lift": 1.837885573885574,
+      "deciles": [
+        {
+          "stays": 3851,
+          "observed": 0.05011685276551545,
+          "predicted": 0.0622501112560609
+        },
+        {
+          "stays": 3850,
+          "observed": 0.039480519480519484,
+          "predicted": 0.06349177655498119
+        },
+        {
+          "stays": 3850,
+          "observed": 0.05376623376623377,
+          "predicted": 0.06396932169619061
+        },
+        {
+          "stays": 3850,
+          "observed": 0.04831168831168831,
+          "predicted": 0.06433242846956123
+        },
+        {
+          "stays": 3850,
+          "observed": 0.056363636363636366,
+          "predicted": 0.06466662344703185
+        },
+        {
+          "stays": 3850,
+          "observed": 0.06103896103896104,
+          "predicted": 0.06501525447272
+        },
+        {
+          "stays": 3850,
+          "observed": 0.06701298701298701,
+          "predicted": 0.06542165006181697
+        },
+        {
+          "stays": 3850,
+          "observed": 0.07584415584415584,
+          "predicted": 0.06598902339856558
+        },
+        {
+          "stays": 3850,
+          "observed": 0.09714285714285714,
+          "predicted": 0.06689945483065995
+        },
+        {
+          "stays": 3850,
+          "observed": 0.12363636363636364,
+          "predicted": 0.06954997824052161
+        }
+      ],
+      "inputs": 96,
+      "reference": "baseline",
+      "delta_auc": -0.057549890876726684,
+      "paired_interval": [
+        -0.06733901642023848,
+        -0.04678231524043264
+      ],
+      "top_hits": 476
+    },
+    "reduced_base": {
+      "stays": 38501,
+      "people": 27785,
+      "auc": 0.6547836677741165,
+      "auc_cluster_percentiles": [
+        0.6434826402958383,
+        0.6659436400763079
+      ],
+      "ap": 0.11968574840777248,
+      "brier": 0.06145564102006155,
+      "observed": 0.06727097997454612,
+      "predicted": 0.06546084414172641,
+      "top_lift": 2.320523592237878,
+      "deciles": [
+        {
+          "stays": 3851,
+          "observed": 0.02648662685016879,
+          "predicted": 0.03067387509276642
+        },
+        {
+          "stays": 3850,
+          "observed": 0.03090909090909091,
+          "predicted": 0.037415933119425086
+        },
+        {
+          "stays": 3850,
+          "observed": 0.039480519480519484,
+          "predicted": 0.04241424373257076
+        },
+        {
+          "stays": 3850,
+          "observed": 0.04831168831168831,
+          "predicted": 0.04771891452566375
+        },
+        {
+          "stays": 3850,
+          "observed": 0.06103896103896104,
+          "predicted": 0.05374662455791221
+        },
+        {
+          "stays": 3850,
+          "observed": 0.0587012987012987,
+          "predicted": 0.06092690860353038
+        },
+        {
+          "stays": 3850,
+          "observed": 0.07090909090909091,
+          "predicted": 0.06988204573539109
+        },
+        {
+          "stays": 3850,
+          "observed": 0.08415584415584415,
+          "predicted": 0.08172679331722607
+        },
+        {
+          "stays": 3850,
+          "observed": 0.09662337662337663,
+          "predicted": 0.09771673129201743
+        },
+        {
+          "stays": 3850,
+          "observed": 0.1561038961038961,
+          "predicted": 0.13239540701713726
+        }
+      ],
+      "inputs": 47,
+      "reference": "reduced_base",
+      "delta_auc": 0.0,
+      "paired_interval": [
+        0.0,
+        0.0
+      ],
+      "top_hits": 601
+    },
+    "reduced_combined": {
+      "stays": 38501,
+      "people": 27785,
+      "auc": 0.6551669404917713,
+      "auc_cluster_percentiles": [
+        0.6440718960201768,
+        0.6669926878211745
+      ],
+      "ap": 0.12012281692539034,
+      "brier": 0.06144139061785674,
+      "observed": 0.06727097997454612,
+      "predicted": 0.06545359861450221,
+      "top_lift": 2.3166624880910596,
+      "deciles": [
+        {
+          "stays": 3851,
+          "observed": 0.025188262788886005,
+          "predicted": 0.029883098625013458
+        },
+        {
+          "stays": 3850,
+          "observed": 0.032467532467532464,
+          "predicted": 0.03705352820464866
+        },
+        {
+          "stays": 3850,
+          "observed": 0.04103896103896104,
+          "predicted": 0.04234647213202772
+        },
+        {
+          "stays": 3850,
+          "observed": 0.047792207792207796,
+          "predicted": 0.047640926264963274
+        },
+        {
+          "stays": 3850,
+          "observed": 0.05688311688311688,
+          "predicted": 0.0535885210544234
+        },
+        {
+          "stays": 3850,
+          "observed": 0.06,
+          "predicted": 0.060671383415173696
+        },
+        {
+          "stays": 3850,
+          "observed": 0.07428571428571429,
+          "predicted": 0.0696827426550589
+        },
+        {
+          "stays": 3850,
+          "observed": 0.08311688311688312,
+          "predicted": 0.0815062544493087
+        },
+        {
+          "stays": 3850,
+          "observed": 0.09610389610389611,
+          "predicted": 0.09825200145369103
+        },
+        {
+          "stays": 3850,
+          "observed": 0.15584415584415584,
+          "predicted": 0.13392029698161978
+        }
+      ],
+      "inputs": 92,
+      "reference": "reduced_base",
+      "delta_auc": 0.0003832727176548145,
+      "paired_interval": [
+        -0.0018630253939739716,
+        0.002366757749559606
+      ],
+      "top_hits": 600
+    }
+  }
+}
