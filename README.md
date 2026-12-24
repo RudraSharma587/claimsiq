@@ -8,9 +8,15 @@ ClaimsIQ lets analysts explore synthetic Medicare claims through a FastAPI servi
 |---|---|---|
 | How much data does the API query? | 11,494,963 rows across five Sample 1 tables | [Warehouse counts](results.json) |
 | Does generated SQL return the expected results? | 46/50 curated questions and 23/30 held-out questions | [Original run](eval/sql_eval_log.json) · [Holdout](eval/nl2sql_holdout_log.json) |
-| How well does the model rank stays in a separate sample? | ROC-AUC **0.6515** across 38,501 stays from 27,785 beneficiaries | [Sample 2 results](benchmarks/sample2.json) |
+| How well did the V1 model rank stays in a separate sample? | ROC-AUC **0.6515** across 38,501 stays from 27,785 beneficiaries | [Sample 2 results](benchmarks/sample2.json) |
 
 All data comes from [CMS DE-SynPUF, 2008–2010](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf). These synthetic benchmarks support engineering evaluation only. Do not use them for patient care.
+
+## V2 readmission benchmarks
+
+Across 38,501 synthetic Sample 2 stays, the tuned CatBoost and attention GRU blend reached **0.668651 pooled ROC-AUC** and **2.29× top-decile lift**. Tuned CatBoost alone reached 0.667743. Sample 2 has been reused for comparisons, so these are exploratory results.
+
+Calendar dates explain part of the gain. Comparing stays discharged in the same month reduced the blend’s AUC to **0.643715**. Fix 28 has only been evaluated in the pooled setting. [See the temporal comparisons, label audit and reproduction commands](validation/experiments/README.md).
 
 ## V2 experiment · Fix 19
 

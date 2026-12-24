@@ -1,0 +1,1239 @@
+{
+  "evaluation_sample": 2,
+  "versions": {
+    "duckdb": "2.0.1",
+    "catboost": "1.2.10",
+    "scikit-learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "optuna": "4.9.0"
+  },
+  "base_params": {
+    "iterations": 180,
+    "depth": 4,
+    "learning_rate": 0.04,
+    "l2_leaf_reg": 10,
+    "random_seed": 42,
+    "thread_count": 2,
+    "verbose": false,
+    "allow_writing_files": false
+  },
+  "seeds": [
+    42,
+    137,
+    251
+  ],
+  "experiments": {
+    "pooled": {
+      "trials": [
+        {
+          "index": 0,
+          "params": {},
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.0650428025755738,
+          "brier": 0.05969241779013151,
+          "auc": 0.6524896371327678,
+          "ap": 0.11176101676209671,
+          "expected_hits": 3120.0,
+          "lift": 2.1547542341507526,
+          "within_month_auc": 0.6214081800552295
+        },
+        {
+          "index": 1,
+          "params": {
+            "depth": 5,
+            "iterations": 320,
+            "learning_rate": 0.058788604637712454,
+            "l2_leaf_reg": 38.29798911430439,
+            "random_strength": 1.5951850142032187,
+            "scale_pos_weight": 1.0
+          },
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.06494794107494911,
+          "brier": 0.05969218673863675,
+          "auc": 0.6529473958050609,
+          "ap": 0.11185189716050473,
+          "expected_hits": 3099.0,
+          "lift": 2.140251080651661,
+          "within_month_auc": 0.621420863176501
+        },
+        {
+          "index": 2,
+          "params": {
+            "depth": 6,
+            "iterations": 280,
+            "learning_rate": 0.07501016598544048,
+            "l2_leaf_reg": 37.01849936410858,
+            "random_strength": 3.0221226335997238,
+            "scale_pos_weight": 1.0
+          },
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.06489084317469919,
+          "brier": 0.05970092209744214,
+          "auc": 0.6526694590231886,
+          "ap": 0.1113447785993869,
+          "expected_hits": 3086.0,
+          "lift": 2.1312729380093662,
+          "within_month_auc": 0.6212737589694167
+        },
+        {
+          "index": 3,
+          "params": {
+            "depth": 4,
+            "iterations": 320,
+            "learning_rate": 0.022954038321985136,
+            "l2_leaf_reg": 3.564970730378141,
+            "random_strength": 0.416559462504398,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.06492508119053937,
+          "brier": 0.05967682696116088,
+          "auc": 0.6536029695614731,
+          "ap": 0.1120919586938317,
+          "expected_hits": 3151.0,
+          "lift": 2.17616365122084,
+          "within_month_auc": 0.6224243330651511
+        },
+        {
+          "index": 4,
+          "params": {
+            "depth": 3,
+            "iterations": 280,
+            "learning_rate": 0.024086406523801424,
+            "l2_leaf_reg": 15.335692648738952,
+            "random_strength": 1.719528231862041,
+            "scale_pos_weight": 3.0
+          },
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.06490507768331459,
+          "brier": 0.05969749600952587,
+          "auc": 0.652086093073139,
+          "ap": 0.11185364870737019,
+          "expected_hits": 3118.0,
+          "lift": 2.1533729814365534,
+          "within_month_auc": 0.6212395928740071
+        },
+        {
+          "index": 5,
+          "params": {
+            "depth": 7,
+            "iterations": 360,
+            "learning_rate": 0.05883998017788046,
+            "l2_leaf_reg": 10.11596082173645,
+            "random_strength": 2.0222825957123494,
+            "scale_pos_weight": 1.0
+          },
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.06452270657790689,
+          "brier": 0.0597491491862117,
+          "auc": 0.651808842131977,
+          "ap": 0.10985255968120404,
+          "expected_hits": 3013.0,
+          "lift": 2.0808572139410955,
+          "within_month_auc": 0.6198576693131024
+        },
+        {
+          "index": 6,
+          "params": {
+            "depth": 3,
+            "iterations": 120,
+            "learning_rate": 0.018918382021603553,
+            "l2_leaf_reg": 2.0888100937218317,
+            "random_strength": 0.1807205653158063,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.07903726276243801,
+          "brier": 0.05993185717358562,
+          "auc": 0.6508798342076684,
+          "ap": 0.11167132669398952,
+          "expected_hits": 3112.0,
+          "lift": 2.149229223293956,
+          "within_month_auc": 0.6204901254051032
+        },
+        {
+          "index": 7,
+          "params": {
+            "depth": 5,
+            "iterations": 160,
+            "learning_rate": 0.03356822364294,
+            "l2_leaf_reg": 2.030920500993115,
+            "random_strength": 3.9008157197681084,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.06531178105032309,
+          "brier": 0.059729460785717475,
+          "auc": 0.6505944658802678,
+          "ap": 0.11117356697461492,
+          "expected_hits": 3082.0,
+          "lift": 2.128510432580968,
+          "within_month_auc": 0.6196705924410277
+        },
+        {
+          "index": 8,
+          "params": {
+            "depth": 4,
+            "iterations": 200,
+            "learning_rate": 0.03758878990191784,
+            "l2_leaf_reg": 5.477541070792718,
+            "random_strength": 0.42976185322044547,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.06492010858368404,
+          "brier": 0.05968121407830456,
+          "auc": 0.6533529168851885,
+          "ap": 0.1119727601069399,
+          "expected_hits": 3146.0,
+          "lift": 2.172710519435342,
+          "within_month_auc": 0.6220936785936939
+        },
+        {
+          "index": 9,
+          "params": {
+            "depth": 7,
+            "iterations": 240,
+            "learning_rate": 0.034392358403283516,
+            "l2_leaf_reg": 4.681806483796127,
+            "random_strength": 0.9687255108643393,
+            "scale_pos_weight": 3.0
+          },
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.06403240029318223,
+          "brier": 0.05969385418961718,
+          "auc": 0.6533068822342584,
+          "ap": 0.11117727397974583,
+          "expected_hits": 3068.0,
+          "lift": 2.1188416635815734,
+          "within_month_auc": 0.6216651124259869
+        },
+        {
+          "index": 10,
+          "params": {
+            "depth": 5,
+            "iterations": 360,
+            "learning_rate": 0.08447076341719159,
+            "l2_leaf_reg": 19.702621046505108,
+            "random_strength": 2.837409803030186,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.06449319921470481,
+          "brier": 0.059759427296420836,
+          "auc": 0.6515036264176122,
+          "ap": 0.109619018845595,
+          "expected_hits": 3010.0,
+          "lift": 2.0787853348697967,
+          "within_month_auc": 0.6189902238167911
+        }
+      ],
+      "seed_averaged": [
+        {
+          "indices": [
+            0
+          ],
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.06504191349242859,
+          "brier": 0.05968710730209225,
+          "auc": 0.6528378531674659,
+          "ap": 0.11193895042510187,
+          "expected_hits": 3145.0,
+          "lift": 2.172019893078243,
+          "within_month_auc": 0.6217733439496892
+        },
+        {
+          "indices": [
+            3
+          ],
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.06492912273239468,
+          "brier": 0.05967635387155122,
+          "auc": 0.6536992598045875,
+          "ap": 0.11206315605877942,
+          "expected_hits": 3137.0,
+          "lift": 2.166494882221446,
+          "within_month_auc": 0.6225063183610237
+        },
+        {
+          "indices": [
+            0,
+            3
+          ],
+          "stays": 222516,
+          "positives": 14480,
+          "observed": 0.06507397220874005,
+          "predicted": 0.06498551811241164,
+          "brier": 0.05968023814091615,
+          "auc": 0.6533387519175655,
+          "ap": 0.1120463054767438,
+          "expected_hits": 3146.0,
+          "lift": 2.172710519435342,
+          "within_month_auc": 0.6222128232682617
+        }
+      ],
+      "selections": {
+        "auc": [
+          3
+        ],
+        "within_month_auc": [
+          3
+        ],
+        "lift": [
+          0,
+          3
+        ]
+      },
+      "training_stays": 222516,
+      "results": {
+        "calendar_baseline": {
+          "stays": 38501,
+          "positives": 2590,
+          "observed": 0.06727097997454612,
+          "predicted": 0.06541427025091096,
+          "brier": 0.06130696304650015,
+          "auc": 0.6668090643223611,
+          "ap": 0.12216021825286728,
+          "expected_hits": 585.0,
+          "lift": 2.2587459258887828,
+          "within_month_auc": 0.6413095734662372,
+          "paired_auc_delta_vs_calendar_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "static_baseline": {
+          "stays": 38501,
+          "positives": 2590,
+          "observed": 0.06727097997454612,
+          "predicted": 0.06545197424698808,
+          "brier": 0.06142426427114154,
+          "auc": 0.6579082306547429,
+          "ap": 0.11990964237635515,
+          "expected_hits": 599.0,
+          "lift": 2.3128013839442407,
+          "within_month_auc": 0.6404794258414356,
+          "paired_auc_delta_vs_calendar_95": [
+            -0.012993700748917961,
+            -0.004993957852163117
+          ]
+        },
+        "tuned_auc": {
+          "stays": 38501,
+          "positives": 2590,
+          "observed": 0.06727097997454612,
+          "predicted": 0.06534894397881509,
+          "brier": 0.06127984249835563,
+          "auc": 0.6677434098391466,
+          "ap": 0.12330003740903837,
+          "expected_hits": 583.0,
+          "lift": 2.2510237175951464,
+          "within_month_auc": 0.6426166098327665,
+          "paired_auc_delta_vs_calendar_95": [
+            0.0001352210184989322,
+            0.0017326842960915633
+          ]
+        },
+        "tuned_within_month_auc": {
+          "stays": 38501,
+          "positives": 2590,
+          "observed": 0.06727097997454612,
+          "predicted": 0.06534894397881509,
+          "brier": 0.06127984249835563,
+          "auc": 0.6677434098391466,
+          "ap": 0.12330003740903837,
+          "expected_hits": 583.0,
+          "lift": 2.2510237175951464,
+          "within_month_auc": 0.6426166098327665,
+          "paired_auc_delta_vs_calendar_95": [
+            0.0001352210184989322,
+            0.0017326842960915633
+          ]
+        },
+        "tuned_lift": {
+          "stays": 38501,
+          "positives": 2590,
+          "observed": 0.06727097997454612,
+          "predicted": 0.0653856539896654,
+          "brier": 0.061287750756819546,
+          "auc": 0.6674212169102314,
+          "ap": 0.12297151057659064,
+          "expected_hits": 577.0,
+          "lift": 2.2278570927142356,
+          "within_month_auc": 0.6421466013614335,
+          "paired_auc_delta_vs_calendar_95": [
+            -7.072193117682547e-06,
+            0.0012515666040756898
+          ]
+        }
+      }
+    },
+    "forward_2010": {
+      "trials": [
+        {
+          "index": 0,
+          "params": {},
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.0790391670465922,
+          "brier": 0.07170927945543439,
+          "auc": 0.630402674700726,
+          "ap": 0.12193560757666641,
+          "expected_hits": 1964.0,
+          "lift": 1.8701340668027298,
+          "within_month_auc": 0.6238709730436863
+        },
+        {
+          "index": 1,
+          "params": {
+            "depth": 5,
+            "iterations": 320,
+            "learning_rate": 0.058788604637712454,
+            "l2_leaf_reg": 38.29798911430439,
+            "random_strength": 1.5951850142032187,
+            "scale_pos_weight": 1.0
+          },
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.07890694565086342,
+          "brier": 0.07173527776094557,
+          "auc": 0.6305156226364498,
+          "ap": 0.12100577892156672,
+          "expected_hits": 1926.0,
+          "lift": 1.833950210113064,
+          "within_month_auc": 0.6237309344875742
+        },
+        {
+          "index": 2,
+          "params": {
+            "depth": 6,
+            "iterations": 280,
+            "learning_rate": 0.07501016598544048,
+            "l2_leaf_reg": 37.01849936410858,
+            "random_strength": 3.0221226335997238,
+            "scale_pos_weight": 1.0
+          },
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.07882688955700892,
+          "brier": 0.07174500865342467,
+          "auc": 0.6298563863283251,
+          "ap": 0.1211598844828089,
+          "expected_hits": 1961.0,
+          "lift": 1.8672774465377562,
+          "within_month_auc": 0.6232359581801741
+        },
+        {
+          "index": 3,
+          "params": {
+            "depth": 4,
+            "iterations": 320,
+            "learning_rate": 0.022954038321985136,
+            "l2_leaf_reg": 3.564970730378141,
+            "random_strength": 0.416559462504398,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.07886435747805529,
+          "brier": 0.07170350385057599,
+          "auc": 0.6306978913155478,
+          "ap": 0.12217675569539102,
+          "expected_hits": 1988.0,
+          "lift": 1.8929870289225186,
+          "within_month_auc": 0.6241712741033041
+        },
+        {
+          "index": 4,
+          "params": {
+            "depth": 3,
+            "iterations": 280,
+            "learning_rate": 0.024086406523801424,
+            "l2_leaf_reg": 15.335692648738952,
+            "random_strength": 1.719528231862041,
+            "scale_pos_weight": 3.0
+          },
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.07889664597249038,
+          "brier": 0.07170655607739893,
+          "auc": 0.6301994781816355,
+          "ap": 0.12231268805973841,
+          "expected_hits": 1970.0,
+          "lift": 1.8758473073326771,
+          "within_month_auc": 0.6236685029270566
+        },
+        {
+          "index": 5,
+          "params": {
+            "depth": 7,
+            "iterations": 360,
+            "learning_rate": 0.05883998017788046,
+            "l2_leaf_reg": 10.11596082173645,
+            "random_strength": 2.0222825957123494,
+            "scale_pos_weight": 1.0
+          },
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.07817144613531488,
+          "brier": 0.07184154911061703,
+          "auc": 0.6263554977310237,
+          "ap": 0.11922812388511282,
+          "expected_hits": 1890.0,
+          "lift": 1.7996707669333805,
+          "within_month_auc": 0.6196037884822317
+        },
+        {
+          "index": 6,
+          "params": {
+            "depth": 3,
+            "iterations": 120,
+            "learning_rate": 0.018918382021603553,
+            "l2_leaf_reg": 2.0888100937218317,
+            "random_strength": 0.1807205653158063,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.09441901073157453,
+          "brier": 0.07198620321853218,
+          "auc": 0.6291146800432333,
+          "ap": 0.12201975999442298,
+          "expected_hits": 1997.0,
+          "lift": 1.9015568897174395,
+          "within_month_auc": 0.6229992248099032
+        },
+        {
+          "index": 7,
+          "params": {
+            "depth": 3,
+            "iterations": 120,
+            "learning_rate": 0.03785395281393815,
+            "l2_leaf_reg": 2.0295461555510816,
+            "random_strength": 3.9008157197681084,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.08018428046435043,
+          "brier": 0.07177671305640619,
+          "auc": 0.6277766740492303,
+          "ap": 0.12158429811806007,
+          "expected_hits": 1961.0,
+          "lift": 1.8672774465377562,
+          "within_month_auc": 0.6216204812216313
+        },
+        {
+          "index": 8,
+          "params": {
+            "depth": 7,
+            "iterations": 120,
+            "learning_rate": 0.018818573752452047,
+            "l2_leaf_reg": 6.803205120253074,
+            "random_strength": 0.42624943702696844,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.09430076536477419,
+          "brier": 0.07196770749947881,
+          "auc": 0.6292110556911308,
+          "ap": 0.12202619945204941,
+          "expected_hits": 1987.0,
+          "lift": 1.8920348221675274,
+          "within_month_auc": 0.622777602807294
+        },
+        {
+          "index": 9,
+          "params": {
+            "depth": 5,
+            "iterations": 200,
+            "learning_rate": 0.034392358403283516,
+            "l2_leaf_reg": 23.21452962055241,
+            "random_strength": 2.7653364551318536,
+            "scale_pos_weight": 3.0
+          },
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.07875350058920963,
+          "brier": 0.07171475591900811,
+          "auc": 0.6296543599110684,
+          "ap": 0.12215796466483358,
+          "expected_hits": 1967.0,
+          "lift": 1.8729906870677036,
+          "within_month_auc": 0.6230426710597209
+        },
+        {
+          "index": 10,
+          "params": {
+            "depth": 4,
+            "iterations": 200,
+            "learning_rate": 0.03806907194778388,
+            "l2_leaf_reg": 5.319834411215274,
+            "random_strength": 1.0058954836506,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.0789175140307491,
+          "brier": 0.07170264602177558,
+          "auc": 0.6304934927544265,
+          "ap": 0.12216957592527365,
+          "expected_hits": 1970.0,
+          "lift": 1.8758473073326771,
+          "within_month_auc": 0.623863946983821
+        }
+      ],
+      "seed_averaged": [
+        {
+          "indices": [
+            0
+          ],
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.07904930552840242,
+          "brier": 0.07170357061854755,
+          "auc": 0.6306988518585313,
+          "ap": 0.1220807785972933,
+          "expected_hits": 1969.0,
+          "lift": 1.874895100577686,
+          "within_month_auc": 0.624119020719479
+        },
+        {
+          "indices": [
+            3
+          ],
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.07886829430235369,
+          "brier": 0.07170118011930975,
+          "auc": 0.6308412498240037,
+          "ap": 0.12212653798875944,
+          "expected_hits": 1990.0,
+          "lift": 1.8948914424325012,
+          "within_month_auc": 0.6242917464708186
+        },
+        {
+          "indices": [
+            0,
+            3
+          ],
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.07895879991537805,
+          "brier": 0.07170043135891288,
+          "auc": 0.6308582716116691,
+          "ap": 0.12214116169210167,
+          "expected_hits": 1978.0,
+          "lift": 1.8834649613726069,
+          "within_month_auc": 0.6243075070549543
+        },
+        {
+          "indices": [
+            6
+          ],
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.0944125692616859,
+          "brier": 0.07198676463763093,
+          "auc": 0.6289768323872235,
+          "ap": 0.12218183499261019,
+          "expected_hits": 1984.0,
+          "lift": 1.8891782019025538,
+          "within_month_auc": 0.622879909927023
+        },
+        {
+          "indices": [
+            0,
+            6
+          ],
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.08673093739504414,
+          "brier": 0.07177680858961714,
+          "auc": 0.6300781735998573,
+          "ap": 0.12213235189854645,
+          "expected_hits": 1987.0,
+          "lift": 1.8920348221675274,
+          "within_month_auc": 0.623712568495221
+        },
+        {
+          "indices": [
+            3,
+            6
+          ],
+          "stays": 132731,
+          "positives": 10502,
+          "observed": 0.07912243560283581,
+          "predicted": 0.0866404317820198,
+          "brier": 0.07177241045612891,
+          "auc": 0.630212653512706,
+          "ap": 0.12217107460988097,
+          "expected_hits": 2004.0,
+          "lift": 1.908222337002378,
+          "within_month_auc": 0.6238367396881723
+        }
+      ],
+      "selections": {
+        "auc": [
+          0,
+          3
+        ],
+        "within_month_auc": [
+          0,
+          3
+        ],
+        "lift": [
+          3,
+          6
+        ]
+      },
+      "training_stays": 132731,
+      "results": {
+        "calendar_baseline": {
+          "stays": 13603,
+          "positives": 613,
+          "observed": 0.0450635889142101,
+          "predicted": 0.06517807571618411,
+          "brier": 0.042870635453814615,
+          "auc": 0.644239451353595,
+          "ap": 0.07988998088863952,
+          "expected_hits": 139.0,
+          "lift": 2.2680368966509934,
+          "within_month_auc": 0.6296793925209098,
+          "paired_auc_delta_vs_calendar_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "static_baseline": {
+          "stays": 13603,
+          "positives": 613,
+          "observed": 0.0450635889142101,
+          "predicted": 0.0682615191942162,
+          "brier": 0.04304932674963254,
+          "auc": 0.6382915958693286,
+          "ap": 0.07814038190658631,
+          "expected_hits": 137.0,
+          "lift": 2.2354032722387487,
+          "within_month_auc": 0.6281980493897776,
+          "paired_auc_delta_vs_calendar_95": [
+            -0.00953234848492695,
+            -0.002414267081125571
+          ]
+        },
+        "tuned_auc": {
+          "stays": 13603,
+          "positives": 613,
+          "observed": 0.0450635889142101,
+          "predicted": 0.06572804148459359,
+          "brier": 0.0428843659441668,
+          "auc": 0.6461617482138977,
+          "ap": 0.0799031103065016,
+          "expected_hits": 143.0,
+          "lift": 2.3333041454754824,
+          "within_month_auc": 0.6304895202852957,
+          "paired_auc_delta_vs_calendar_95": [
+            -9.133077681771621e-05,
+            0.00400768753675637
+          ]
+        },
+        "tuned_within_month_auc": {
+          "stays": 13603,
+          "positives": 613,
+          "observed": 0.0450635889142101,
+          "predicted": 0.06572804148459359,
+          "brier": 0.0428843659441668,
+          "auc": 0.6461617482138977,
+          "ap": 0.0799031103065016,
+          "expected_hits": 143.0,
+          "lift": 2.3333041454754824,
+          "within_month_auc": 0.6304895202852957,
+          "paired_auc_delta_vs_calendar_95": [
+            -9.133077681771621e-05,
+            0.00400768753675637
+          ]
+        },
+        "tuned_lift": {
+          "stays": 13603,
+          "positives": 613,
+          "observed": 0.0450635889142101,
+          "predicted": 0.07517131150676927,
+          "brier": 0.04337879288214428,
+          "auc": 0.6438678516665474,
+          "ap": 0.07953119696681157,
+          "expected_hits": 138.0,
+          "lift": 2.2517200844448713,
+          "within_month_auc": 0.629332695192347,
+          "paired_auc_delta_vs_calendar_95": [
+            -0.00293858285123576,
+            0.002350093008670299
+          ]
+        }
+      }
+    },
+    "forward_late_2010": {
+      "trials": [
+        {
+          "index": 0,
+          "params": {},
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.07056225568318476,
+          "brier": 0.0645305128670048,
+          "auc": 0.6375875426657104,
+          "ap": 0.11482711249302323,
+          "expected_hits": 2715.0,
+          "lift": 2.026745760768789,
+          "within_month_auc": 0.6211195260727032
+        },
+        {
+          "index": 1,
+          "params": {
+            "depth": 5,
+            "iterations": 320,
+            "learning_rate": 0.058788604637712454,
+            "l2_leaf_reg": 38.29798911430439,
+            "random_strength": 1.5951850142032187,
+            "scale_pos_weight": 1.0
+          },
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.07043726837515224,
+          "brier": 0.06454243516370523,
+          "auc": 0.6375965906881939,
+          "ap": 0.11428635931937219,
+          "expected_hits": 2686.0,
+          "lift": 2.0050972793462125,
+          "within_month_auc": 0.6209655024329944
+        },
+        {
+          "index": 2,
+          "params": {
+            "depth": 6,
+            "iterations": 280,
+            "learning_rate": 0.07501016598544048,
+            "l2_leaf_reg": 37.01849936410858,
+            "random_strength": 3.0221226335997238,
+            "scale_pos_weight": 1.0
+          },
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.0703763368071427,
+          "brier": 0.06455253888856512,
+          "auc": 0.6375360880706973,
+          "ap": 0.11394809120200794,
+          "expected_hits": 2711.0,
+          "lift": 2.023759763331192,
+          "within_month_auc": 0.6207984750781604
+        },
+        {
+          "index": 3,
+          "params": {
+            "depth": 4,
+            "iterations": 320,
+            "learning_rate": 0.022954038321985136,
+            "l2_leaf_reg": 3.564970730378141,
+            "random_strength": 0.416559462504398,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.07043158470069431,
+          "brier": 0.06452650338356336,
+          "auc": 0.6380437633322222,
+          "ap": 0.11482997613705231,
+          "expected_hits": 2732.0,
+          "lift": 2.039436249878575,
+          "within_month_auc": 0.6214649259314728
+        },
+        {
+          "index": 4,
+          "params": {
+            "depth": 3,
+            "iterations": 280,
+            "learning_rate": 0.024086406523801424,
+            "l2_leaf_reg": 15.335692648738952,
+            "random_strength": 1.719528231862041,
+            "scale_pos_weight": 3.0
+          },
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.07043307512147337,
+          "brier": 0.06454155749795855,
+          "auc": 0.6368660907269854,
+          "ap": 0.11474303980272091,
+          "expected_hits": 2716.0,
+          "lift": 2.027492260128188,
+          "within_month_auc": 0.6204993826615166
+        },
+        {
+          "index": 5,
+          "params": {
+            "depth": 7,
+            "iterations": 360,
+            "learning_rate": 0.05883998017788046,
+            "l2_leaf_reg": 10.11596082173645,
+            "random_strength": 2.0222825957123494,
+            "scale_pos_weight": 1.0
+          },
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.0699957643681997,
+          "brier": 0.06461438089888065,
+          "auc": 0.6355066554073117,
+          "ap": 0.11238931627458727,
+          "expected_hits": 2660.0,
+          "lift": 1.9856882960018338,
+          "within_month_auc": 0.6182690294858404
+        },
+        {
+          "index": 6,
+          "params": {
+            "depth": 3,
+            "iterations": 120,
+            "learning_rate": 0.018918382021603553,
+            "l2_leaf_reg": 2.0888100937218317,
+            "random_strength": 0.1807205653158063,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.08523914252253169,
+          "brier": 0.06479904780702334,
+          "auc": 0.6358735590270617,
+          "ap": 0.1143320116430686,
+          "expected_hits": 2712.0,
+          "lift": 2.024506262690591,
+          "within_month_auc": 0.6198638522176418
+        },
+        {
+          "index": 7,
+          "params": {
+            "depth": 5,
+            "iterations": 160,
+            "learning_rate": 0.03356822364294,
+            "l2_leaf_reg": 2.030920500993115,
+            "random_strength": 3.9008157197681084,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.07087120170728409,
+          "brier": 0.06456963841227549,
+          "auc": 0.6356377547841762,
+          "ap": 0.1142312484326987,
+          "expected_hits": 2703.0,
+          "lift": 2.0177877684559986,
+          "within_month_auc": 0.61955720565995
+        },
+        {
+          "index": 8,
+          "params": {
+            "depth": 4,
+            "iterations": 200,
+            "learning_rate": 0.03758878990191784,
+            "l2_leaf_reg": 5.477541070792718,
+            "random_strength": 0.42976185322044547,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.0704168372769096,
+          "brier": 0.0645286067407074,
+          "auc": 0.6380930223889327,
+          "ap": 0.11468077633250134,
+          "expected_hits": 2730.0,
+          "lift": 2.0379432511597764,
+          "within_month_auc": 0.6214400613786504
+        },
+        {
+          "index": 9,
+          "params": {
+            "depth": 7,
+            "iterations": 240,
+            "learning_rate": 0.034392358403283516,
+            "l2_leaf_reg": 4.681806483796127,
+            "random_strength": 0.9687255108643393,
+            "scale_pos_weight": 3.0
+          },
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.06940441517451307,
+          "brier": 0.06454856359847924,
+          "auc": 0.6374120812224061,
+          "ap": 0.1138068244251596,
+          "expected_hits": 2717.0,
+          "lift": 2.028238759487587,
+          "within_month_auc": 0.6208388521014376
+        },
+        {
+          "index": 10,
+          "params": {
+            "depth": 5,
+            "iterations": 360,
+            "learning_rate": 0.08447076341719159,
+            "l2_leaf_reg": 19.702621046505108,
+            "random_strength": 2.837409803030186,
+            "scale_pos_weight": 1.5
+          },
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.0698618638734228,
+          "brier": 0.06463855679395543,
+          "auc": 0.6350802582455656,
+          "ap": 0.11171407790396151,
+          "expected_hits": 2619.0,
+          "lift": 1.9550818222664668,
+          "within_month_auc": 0.6178743186473142
+        }
+      ],
+      "seed_averaged": [
+        {
+          "indices": [
+            0
+          ],
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.07056499634652487,
+          "brier": 0.0645256015764306,
+          "auc": 0.6379309356941919,
+          "ap": 0.11496344585780784,
+          "expected_hits": 2731.0,
+          "lift": 2.038689750519176,
+          "within_month_auc": 0.621440681598718
+        },
+        {
+          "indices": [
+            3
+          ],
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.07042914043312615,
+          "brier": 0.06452310923776586,
+          "auc": 0.6383070043951103,
+          "ap": 0.11485978261575956,
+          "expected_hits": 2738.0,
+          "lift": 2.04391524603497,
+          "within_month_auc": 0.6217493351606735
+        },
+        {
+          "indices": [
+            0,
+            3
+          ],
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.07049706838982549,
+          "brier": 0.06452261223796571,
+          "auc": 0.6382065210505282,
+          "ap": 0.11493901405664961,
+          "expected_hits": 2742.0,
+          "lift": 2.046901243472567,
+          "within_month_auc": 0.6216863863081946
+        },
+        {
+          "indices": [
+            8
+          ],
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.07042491303986138,
+          "brier": 0.06452212174128497,
+          "auc": 0.6383429242653897,
+          "ap": 0.11487696843408488,
+          "expected_hits": 2734.0,
+          "lift": 2.0409292485973736,
+          "within_month_auc": 0.621754485077864
+        },
+        {
+          "indices": [
+            0,
+            8
+          ],
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.07049495469319311,
+          "brier": 0.06452203427925712,
+          "auc": 0.6382266077281791,
+          "ap": 0.11495336579667652,
+          "expected_hits": 2737.0,
+          "lift": 2.043168746675571,
+          "within_month_auc": 0.6216950624203762
+        },
+        {
+          "indices": [
+            3,
+            8
+          ],
+          "stays": 189722,
+          "positives": 13396,
+          "observed": 0.07060857465133195,
+          "predicted": 0.07042702673649376,
+          "brier": 0.06452178867432173,
+          "auc": 0.638362656591795,
+          "ap": 0.11488870378215231,
+          "expected_hits": 2731.0,
+          "lift": 2.038689750519176,
+          "within_month_auc": 0.621788848057115
+        }
+      ],
+      "selections": {
+        "auc": [
+          3,
+          8
+        ],
+        "within_month_auc": [
+          3,
+          8
+        ],
+        "lift": [
+          0,
+          3
+        ]
+      },
+      "training_stays": 189722,
+      "results": {
+        "calendar_baseline": {
+          "stays": 4283,
+          "positives": 125,
+          "observed": 0.02918515059537707,
+          "predicted": 0.04680504000038251,
+          "brier": 0.028269088648966614,
+          "auc": 0.6557594997594997,
+          "ap": 0.07971002726841206,
+          "expected_hits": 44.0,
+          "lift": 3.5224672897196263,
+          "within_month_auc": 0.6595235913116653,
+          "paired_auc_delta_vs_calendar_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "static_baseline": {
+          "stays": 4283,
+          "positives": 125,
+          "observed": 0.02918515059537707,
+          "predicted": 0.05669642648598998,
+          "brier": 0.02863012691683374,
+          "auc": 0.6642982202982202,
+          "ap": 0.07955358206637037,
+          "expected_hits": 42.0,
+          "lift": 3.362355140186916,
+          "within_month_auc": 0.6662722978095865,
+          "paired_auc_delta_vs_calendar_95": [
+            -0.0023727365660122512,
+            0.020600858140023274
+          ]
+        },
+        "tuned_auc": {
+          "stays": 4283,
+          "positives": 125,
+          "observed": 0.02918515059537707,
+          "predicted": 0.04706992062632053,
+          "brier": 0.028263488175957363,
+          "auc": 0.6653063973063972,
+          "ap": 0.07274395202307253,
+          "expected_hits": 41.0,
+          "lift": 3.2822990654205606,
+          "within_month_auc": 0.6684302175416379,
+          "paired_auc_delta_vs_calendar_95": [
+            0.0005513729674005736,
+            0.019537894984187516
+          ]
+        },
+        "tuned_within_month_auc": {
+          "stays": 4283,
+          "positives": 125,
+          "observed": 0.02918515059537707,
+          "predicted": 0.04706992062632053,
+          "brier": 0.028263488175957363,
+          "auc": 0.6653063973063972,
+          "ap": 0.07274395202307253,
+          "expected_hits": 41.0,
+          "lift": 3.2822990654205606,
+          "within_month_auc": 0.6684302175416379,
+          "paired_auc_delta_vs_calendar_95": [
+            0.0005513729674005736,
+            0.019537894984187516
+          ]
+        },
+        "tuned_lift": {
+          "stays": 4283,
+          "positives": 125,
+          "observed": 0.02918515059537707,
+          "predicted": 0.04720811498718316,
+          "brier": 0.028263496740026074,
+          "auc": 0.6635228475228474,
+          "ap": 0.07557157675699823,
+          "expected_hits": 44.0,
+          "lift": 3.5224672897196263,
+          "within_month_auc": 0.6665889037934396,
+          "paired_auc_delta_vs_calendar_95": [
+            0.0017604856879657044,
+            0.014307695826809616
+          ]
+        }
+      }
+    }
+  }
+}
