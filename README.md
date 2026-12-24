@@ -12,6 +12,12 @@ ClaimsIQ lets analysts explore synthetic Medicare claims through a FastAPI servi
 
 All data comes from [CMS DE-SynPUF, 2008–2010](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf). These synthetic benchmarks support engineering evaluation only. Do not use them for patient care.
 
+## V2 experiment · Fix 17
+
+[Learning curve and reproducible results](validation/FIX17.md) · [Aggregate JSON](benchmarks/fix17.json)
+
+Expanding training from 30,744 to 222,516 stays with the same CatBoost settings and 51 inputs raised Sample 2 ROC-AUC from **0.65150 to 0.65791**. The highest-ranked 3,850 stays included 599 readmissions, up from 577. Sample 2 now serves as a comparison set. Sample 8 remains reserved.
+
 ## Run locally
 
 Use Python 3.11 or later. In Windows Command Prompt run

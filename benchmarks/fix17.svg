@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" font-family="Arial,sans-serif" fill="#163450"><rect width="820" height="320" rx="12" fill="#f4f8fb"/>
+<text x="32" y="34" text-anchor="start" font-size="21">Sample 2  /  Change in ROC-AUC from V1</text>
+<text x="32" y="59" text-anchor="start" font-size="15">Vertical bars show paired 95% bootstrap intervals across beneficiaries.</text>
+<text x="80" y="255" text-anchor="end" font-size="14">0.000</text>
+<path d="M92 250H795" stroke="#c3d2de"/>
+<text x="80" y="215.0" text-anchor="end" font-size="14">0.002</text>
+<path d="M92 210.0H795" stroke="#c3d2de"/>
+<text x="80" y="175.0" text-anchor="end" font-size="14">0.004</text>
+<path d="M92 170.0H795" stroke="#c3d2de"/>
+<text x="80" y="135.0" text-anchor="end" font-size="14">0.006</text>
+<path d="M92 130.0H795" stroke="#c3d2de"/>
+<text x="80" y="95.0" text-anchor="end" font-size="14">0.008</text>
+<path d="M92 90.0H795" stroke="#c3d2de"/>
+<path d="M119 250.0V250.0m-6 0h12M113 250.0h12" stroke="#05756f" stroke-width="2"/><circle cx="119" cy="250.0" r="5" fill="#05756f"/>
+<text x="119" y="275" text-anchor="middle" font-size="14">30,744</text>
+<path d="M247 225.23V156.24m-6 0h12M241 225.23h12" stroke="#05756f" stroke-width="2"/><circle cx="247" cy="188.73" r="5" fill="#05756f"/>
+<text x="247" y="275" text-anchor="middle" font-size="14">69,230</text>
+<path d="M373 213.93V137.87m-6 0h12M367 213.93h12" stroke="#05756f" stroke-width="2"/><circle cx="373" cy="173.28" r="5" fill="#05756f"/>
+<text x="373" y="275" text-anchor="middle" font-size="14">107,248</text>
+<path d="M500 194.66V109.37m-6 0h12M494 194.66h12" stroke="#05756f" stroke-width="2"/><circle cx="500" cy="149.27" r="5" fill="#05756f"/>
+<text x="500" y="275" text-anchor="middle" font-size="14">145,368</text>
+<path d="M628 183.07V99.54m-6 0h12M622 183.07h12" stroke="#05756f" stroke-width="2"/><circle cx="628" cy="140.42" r="5" fill="#05756f"/>
+<text x="628" y="275" text-anchor="middle" font-size="14">183,954</text>
+<path d="M756 166.0V75.52m-6 0h12M750 166.0h12" stroke="#05756f" stroke-width="2"/><circle cx="756" cy="121.85" r="5" fill="#05756f"/>
+<text x="756" y="275" text-anchor="middle" font-size="14">222,516</text>
+<polyline fill="none" stroke="#05756f" stroke-width="2.5" points="119,250.0 247,188.73 373,173.28 500,149.27 628,140.42 756,121.85"/>
+<text x="430" y="303" text-anchor="middle" font-size="15">Training stays</text>
+</svg>

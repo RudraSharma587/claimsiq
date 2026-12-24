@@ -37,7 +37,7 @@ def check(df,m):
 
 PARAMS=dict(iterations=180,depth=4,learning_rate=.04,l2_leaf_reg=10,
             random_seed=42,thread_count=2,verbose=False,allow_writing_files=False)
-def score(y,p,ids):
+def score(y,p,ids, *, bootstrap_out=None):
     y=np.asarray(y,dtype=int)
     p=np.asarray(p,dtype=float)
     _,g=np.unique(ids,return_inverse=True)
@@ -58,6 +58,8 @@ def score(y,p,ids):
     for _ in range(500):
         w=np.bincount(rng.integers(n,size=n),minlength=n)[g[order]]
         if 0<sumpos(w,ys)<w.sum(): vals.append(weighted(w))
+    if bootstrap_out is not None:
+        bootstrap_out.extend(vals)
     bins=[dict(stays=len(b),observed=float(y[b].mean()),predicted=float(p[b].mean()))
           for b in np.array_split(order,10)]
     return dict(stays=len(y),people=n,auc=auc,auc_cluster_percentiles=np.percentile(vals,[2.5,97.5]).tolist(),
