@@ -12,6 +12,12 @@ ClaimsIQ lets analysts explore synthetic Medicare claims through a FastAPI servi
 
 All data comes from [CMS DE-SynPUF, 2008–2010](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf). These synthetic benchmarks support engineering evaluation only. Do not use them for patient care.
 
+## V2 experiment · Fix 18
+
+[Temporal feature comparison](validation/FIX18.md) · [Aggregate results](benchmarks/fix18.json)
+
+Across 12 fits, adding all 23 temporal inputs changed ROC-AUC from 0.65791 to 0.65711 and top-decile lift from 2.313× to 2.309×. The paired interval for the AUC change includes zero. Fix 17 remains the reference.
+
 ## V2 experiment · Fix 17
 
 [Learning curve and reproducible results](validation/FIX17.md) · [Aggregate JSON](benchmarks/fix17.json)
