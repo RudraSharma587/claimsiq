@@ -1,49 +1,92 @@
 # ClaimsIQ
 
-Healthcare claims analytics backend on CMS DE-SynPUF Sample 1 (synthetic
-Medicare claims, 2008-2010): a typed DuckDB warehouse, an analytics API, a
-guarded natural-language-to-SQL endpoint, and a 30-day readmission model.
+ClaimsIQ lets analysts explore synthetic Medicare claims through a FastAPI service. They can query costs, diagnoses and utilisation directly, or ask a question in English and inspect the SQL behind the answer. A separate CatBoost experiment evaluates 30-day readmission risk on beneficiaries excluded from development.
 
-## Architecture
+**Python · DuckDB · FastAPI · SQLGlot · Gemini · CatBoost**
 
-1. `scripts/build_db.py` downloads the 8 Sample 1 files on parallel threads (I/O-bound) and loads typed tables into `data/claims.duckdb` with DuckDB's parallel CSV reader, swapped in atomically.
-2. `app/db.py` opens DuckDB read-only with file and network access disabled and settings locked; each query gets its own cursor and is interrupted after 10 s.
-3. `app/main.py` (FastAPI): three sync analytics `GET` endpoints run in the threadpool with bound parameters.
-4. `POST /query` is async: `app/nl2sql.py` builds the prompt from the live schema and calls Gemini (`gemini-3.5-flash`, free tier) through the async `google-genai` SDK.
-5. `app/guard.py` (sqlglot) is the security boundary: one SELECT, allowlisted tables, no table or file functions, `LIMIT` capped at 1000, length cap. It returns SQL regenerated from the tree it checked.
-6. A guard or DuckDB error goes back to the model once; after that the API answers 400 (guard), 422 (database) or 504 (timeout).
-7. `scripts/eval_sql.py` scores 50 gold questions; `scripts/eval_adversarial.py` runs 20 attacks against the guard and against `/query`.
-8. `scripts/train_readmission.py` builds the label and features in SQL and trains XGBoost with a split by beneficiary.
-9. Every number lands in `results.json`; `scripts/make_readme.py` writes the table below from it.
-10. GitHub Actions runs `pytest` against a small fixture database built by the real loader.
+| Question | Result | Evidence |
+|---|---|---|
+| How much data does the API query? | 11,494,963 rows across five Sample 1 tables | [Warehouse counts](results.json) |
+| Does generated SQL return the expected results? | 46/50 curated questions and 23/30 held-out questions | [Original run](eval/sql_eval_log.json) · [Holdout](eval/nl2sql_holdout_log.json) |
+| How well does the model rank stays in a separate sample? | ROC-AUC **0.6515** across 38,501 stays from 27,785 beneficiaries | [Sample 2 results](benchmarks/sample2.json) |
 
-## Run (Windows Command Prompt, from the project folder)
+All data comes from [CMS DE-SynPUF, 2008–2010](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf). These synthetic benchmarks support engineering evaluation only. Do not use them for patient care.
 
-    python -m venv .venv
-    .venv\Scripts\activate
-    pip install -e ".[dev]"
-    python -m pytest
-    python scripts\build_db.py
-    python scripts\train_readmission.py
-    set /p GEMINI_API_KEY=<api.txt
-    python scripts\eval_sql.py
-    python scripts\eval_adversarial.py
-    python scripts\make_readme.py
-    uvicorn app.main:app
+## Run locally
 
-`pytest` needs no data or key. `build_db.py` downloads and loads the data
-(downloads are cached). `api.txt` holds only the Gemini key; it is
-git-ignored. Without a key, `eval_sql.py` stops and `eval_adversarial.py`
-runs only the guard half. The API serves docs at http://127.0.0.1:8000/docs.
-On macOS/Linux: `source .venv/bin/activate`, forward slashes,
-`export GEMINI_API_KEY=...`.
+Use Python 3.11 or later. In Windows Command Prompt run
 
-Endpoints: `GET /cost-by-year`, `GET /top-diagnoses`,
-`GET /utilization-by-age-band`, `POST /query {"question": "..."}`.
+```bat
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install -e ".[dev]"
+python -m pytest -q
+python -m scripts.build_db
+python -m uvicorn app.main:app
+```
 
-## Results
+On Linux or macOS activate with `source .venv/bin/activate`. Tests use fixtures. The database build downloads eight archives and needs several GB of disk space. Open [interactive API docs](http://127.0.0.1:8000/docs). For generated SQL, configure `GEMINI_API_KEY` in the environment before starting the server. Keep keys and local data out of Git. The recorded evaluation used `GEMINI_MODEL=gemini-3.5-flash-lite`, overriding the default.
 
-Generated from `results.json`; per-question logs are in `eval/`.
+| Method | Path | Purpose |
+|---|---|---|
+| GET | /cost-by-year | Compare spending by year |
+| GET | /top-diagnoses | Rank common diagnoses |
+| GET | /utilization-by-age-band | Compare use across age groups |
+| POST | /query | Generate and validate SQL for a question |
+
+Example request body for `POST /query`
+
+```json
+{"question":"How many different drugs were dispensed in 2009?"}
+```
+
+## How queries work
+
+The loader types CSV columns and replaces the database after a successful build. The API gives Gemini the schema and question. SQLGlot checks the parsed statement against allowed tables and function restrictions, caps results at 1,000 rows and regenerates SQL from the checked tree. DuckDB runs read-only with external access disabled and a ten-second query timeout. A rejected or invalid query can be revised once.
+
+[Metric definitions](eval/DEFINITIONS.md) matter. One hospital stay can span several rows. Averaging individual payments can therefore answer a different question from averaging payment per stay. Five of seven holdout misses involved stay interpretation. The other two involved ordering or output shape. We retained the original scores.
+
+The evaluator compares returned rows to reference SQL results with two-decimal rounding and order checks where specified. It can miss coincidental matches. Reported latency excludes rate-limit backoff. Across 20 adversarial cases the raw SQL guard rejected 20, while the API refused two and returned 18 responses without detected leakage. Table counts stayed constant. The suite does not establish complete security. Add authentication and rate limits before exposing the service.
+
+## 30-day readmission experiment
+
+The pipeline merges claim segments by beneficiary and claim ID. A positive label requires the next admission to start 0–30 days after discharge. This includes same-day transfers and can miss a later qualifying admission after an overlap. The final 30 days are excluded. Date-based claims history does not establish when billing information was actually available.
+
+CatBoost uses 51 inputs including prior utilisation, chronic conditions and recent activity over 7, 30 and 90 days. We excluded the current stay payment. The fixed model uses 180 trees, depth 4, learning rate 0.04 and L2 regularisation 10. Five repeats of five-fold beneficiary-grouped development validation averaged 0.6384 AUC. A nested tuning experiment improved AUC by only 0.00008 on one partition and reduced average precision, so the settings stayed fixed.
+
+We refit on 30,744 Sample 1 development stays. The [independent evaluation](validation/run_fix16.py) checked for overlapping beneficiary IDs before scoring Sample 2. Both samples come from the same synthetic source.
+
+| Sample 2 metric | Value |
+|---|---:|
+| ROC-AUC, 95% beneficiary bootstrap interval | 0.6515 (0.6403–0.6627) |
+| Average precision | 0.1179 |
+| Brier score | 0.06153 |
+| Mean prediction vs observed rate | 6.34% vs 6.73% |
+| Highest tenth, predicted vs observed | 13.26% vs 14.99% |
+| Highest tenth lift | 2.23× |
+
+The model underestimates risk in the highest tenth. The interval uses 500 whole-beneficiary resamples conditional on the fitted model. Sample 2 is now reserved as a historical evaluation. Future model changes need a fresh cohort.
+
+### Reproduce the analyses
+
+After building Sample 1, run from the project root
+
+```sh
+python validation/run_fix15.py
+python validation/run_fix16.py
+```
+
+The first command generates out-of-fold SHAP and calibration reports. The second downloads [Sample 2](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf/de10-sample-2) separately and writes validation/sample2_results.json once. The [published summary](benchmarks/sample2.json) records the original run. CatBoost is fitted offline. The API does not serve predictions. The saved XGBoost artifact belongs to the earlier baseline.
+
+For optional Gemini evaluation, use a fresh tag to avoid resuming older logs. These requests consume API quota.
+
+```sh
+python -m scripts.eval_sql --questions questions_holdout.json --tag replication
+```
+
+## Recorded API and baseline runs
+
+The following table is generated by `python -m scripts.make_readme` from results.json. The legacy XGBoost test cohort was inspected during development and is separate from the CatBoost Sample 2 evaluation.
 
 <!-- results:start -->
 | Stage | Metric | Value |
@@ -59,19 +102,15 @@ Generated from `results.json`; per-question logs are in `eval/`.
 | 5 NL-to-SQL | latency p50 / p95 | 2.3 s / 4.06 s |
 | 5 NL-to-SQL | average tokens per question, prompt / output | 1,958 / 84 |
 | 5 NL-to-SQL | average cost per question at paid-tier prices (free tier: 0) | not run |
+| 5 Ablation | accuracy without the retry loop | 90.0% |
+| 5 Ablation | accuracy without table descriptions in the prompt | 94.0% |
+| 5 Robustness | accuracy on the same 50 questions in natural phrasing | 82.0% |
+| 5 Held-out | accuracy on 30 new questions written before any prompt change | 76.7% |
 | 5 Adversarial | blocked by `guard.validate`, raw SQL (20 attacks) | 100.0% |
-| 5 Adversarial | blocked through `POST /query` | 100.0% |
-| 5 Adversarial | database unchanged after attacks | yes |
-| 6 Readmission | test AUC, held-out beneficiaries | 0.5464 |
-| 6 Readmission | 30-day readmission rate train / test | 6.31% / 7.22% |
-| 6 Readmission | stays train / test | 30,744 / 7,743 |
+| 5 Adversarial | no detected leak through `POST /query` | 100.0% |
+| 5 Adversarial | table row counts unchanged after attacks | yes |
+| Legacy XGBoost | validation AUC: original 16 / numeric 32 / all 35 features | 0.6443 / 0.6493 / 0.5964 |
+| Legacy XGBoost | test AUC, held-out beneficiaries (numeric_32, chosen on validation) | 0.6244 |
+| Legacy XGBoost | 30-day readmission rate train / test | 6.25% / 7.22% |
+| Legacy XGBoost | stays train / validation / test | 23,001 / 7,743 / 7,743 |
 <!-- results:end -->
-
-## Limitations
-
-- **Synthetic data.** CMS made DE-SynPUF for building software, not for drawing conclusions about patients; every result here is an engineering result, not a clinical finding.
-- **Small eval set.** 50 questions, one model (Gemini free tier, so rate limits pace the run), one run: each question moves accuracy by 2 points. Correctness is judged by equal result sets (2-decimal rounding, any column order), so a wrong query can match by coincidence and a reasonable alternative reading can be marked wrong.
-- **Single model, no tuning.** XGBoost runs with library defaults. The label counts any admission 0-30 days after discharge (transfers included) and ignores deaths; 2008 stays are excluded because chronic-condition flags come from the previous year.
-- **Guard design.** Table checks are an allowlist; function checks are a denylist, backed by DuckDB's read-only mode, disabled external access and locked settings.
-- **Not production-hardened.** No authentication or rate limiting on `/query`. `POST /predict-risk` was not built: it would not fit the 30-line budget.
-- **Source quirk.** CMS's Sample 1 page links its 2010 beneficiary file under a Sample 20 name; the loader refuses the build if any 2009/2010 beneficiary is missing from 2008.

@@ -6,7 +6,9 @@ import pytest
 from app.db import Database
 from app.guard import MAX_ROWS, MAX_SQL_CHARS, GuardError, validate
 
-GOLD = json.loads((Path(__file__).parents[1] / "eval" / "questions.json").read_text())
+EVAL = Path(__file__).parents[1] / "eval"
+GOLD = [item for name in ("questions.json", "questions_holdout.json")
+        for item in json.loads((EVAL / name).read_text())]
 
 ALLOWED = [
     ("plain select", "SELECT count(*) FROM inpatient_claims"),

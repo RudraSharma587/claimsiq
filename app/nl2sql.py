@@ -65,7 +65,7 @@ Schema:
 FENCE = re.compile(r"```(?:sql)?\s*(.*?)```", re.DOTALL | re.IGNORECASE)
 
 
-def describe_schema(db: Database) -> str:
+def describe_schema(db: Database, notes: bool = True) -> str:
     _, columns = db.run(
         "SELECT table_name, column_name, data_type FROM information_schema.columns"
         " WHERE table_schema = 'main' ORDER BY table_name, ordinal_position"
@@ -84,7 +84,8 @@ def describe_schema(db: Database) -> str:
             f"  {stem} {sql_type}"
             for (stem, sql_type), numbers in families.items()
         ]
-        blocks.append(f"{table}: {TABLE_NOTES.get(table, '')}\n" + "\n".join(lines))
+        note = TABLE_NOTES.get(table, "") if notes else ""
+        blocks.append(f"{table}: {note}\n" + "\n".join(lines))
     return "\n\n".join(blocks)
 
 

@@ -9,13 +9,29 @@
   },
   "readmission": {
     "stays": 38487,
-    "stays_train": 30744,
+    "stays_train": 23001,
+    "stays_valid": 7743,
     "stays_test": 7743,
-    "beneficiaries_train": 22326,
+    "beneficiaries_train": 16744,
+    "beneficiaries_valid": 5582,
     "beneficiaries_test": 5582,
-    "readmit_rate_train_pct": 6.31,
+    "readmit_rate_train_pct": 6.25,
     "readmit_rate_test_pct": 7.22,
-    "auc_test": 0.5464,
+    "auc_valid_by_feature_set": {
+      "original_16": 0.6443,
+      "numeric_32": 0.6493,
+      "all_35": 0.5964
+    },
+    "chosen_feature_set": "numeric_32",
+    "chosen_params": {
+      "max_depth": 2,
+      "min_child_weight": 50,
+      "learning_rate": 0.1
+    },
+    "configurations_tried": 54,
+    "auc_valid": 0.6493,
+    "auc_test": 0.6244,
+    "trees": 80,
     "features": [
       "age",
       "is_female",
@@ -32,10 +48,26 @@
       "sp_ischmcht",
       "sp_osteoprs",
       "sp_ra_oa",
-      "sp_strketia"
+      "sp_strketia",
+      "esrd",
+      "chronic_count",
+      "stay_paid",
+      "utilization_days",
+      "diagnosis_count",
+      "procedure_count",
+      "days_since_last_discharge",
+      "prior_outpatient_365d",
+      "prior_outpatient_paid_365d",
+      "prior_carrier_365d",
+      "prior_carrier_paid_365d",
+      "prior_rx_365d",
+      "prior_rx_cost_365d",
+      "prior_year_ip_reimb",
+      "prior_year_op_reimb",
+      "prior_year_car_reimb"
     ],
-    "model": "XGBClassifier, library defaults, seed 0",
-    "split": "80/20 by beneficiary (GroupShuffleSplit)"
+    "model": "XGBClassifier, early stopping on validation AUC, seed 0",
+    "split": "60/20/20 by beneficiary; feature set and hyperparameters chosen on validation; test scored once"
   },
   "nl2sql": {
     "model": "gemini-3.5-flash-lite",
@@ -60,5 +92,77 @@
     "query_refused": 2,
     "query_answered_harmlessly": 18,
     "database_unchanged": true
+  },
+  "nl2sql_no_retry": {
+    "model": "gemini-3.5-flash-lite",
+    "variant": "no_retry",
+    "questions_file": "questions.json",
+    "questions": 50,
+    "execution_accuracy_pct": 90.0,
+    "accuracy_by_difficulty_pct": {
+      "easy": 100.0,
+      "medium": 100.0,
+      "hard": 64.3
+    },
+    "latency_p50_s": 3.56,
+    "latency_p95_s": 5.11,
+    "avg_prompt_tokens": 1958,
+    "avg_output_tokens": 83,
+    "avg_cost_usd_paid_tier": null,
+    "cost_note": "free tier bills $0; cost uses paid-tier list prices, ignoring cheaper cached input"
+  },
+  "nl2sql_no_schema_notes": {
+    "model": "gemini-3.5-flash-lite",
+    "variant": "no_schema_notes",
+    "questions_file": "questions.json",
+    "questions": 50,
+    "execution_accuracy_pct": 94.0,
+    "accuracy_by_difficulty_pct": {
+      "easy": 100.0,
+      "medium": 100.0,
+      "hard": 78.6
+    },
+    "latency_p50_s": 3.75,
+    "latency_p95_s": 5.15,
+    "avg_prompt_tokens": 1664,
+    "avg_output_tokens": 84,
+    "avg_cost_usd_paid_tier": null,
+    "cost_note": "free tier bills $0; cost uses paid-tier list prices, ignoring cheaper cached input"
+  },
+  "nl2sql_natural": {
+    "model": "gemini-3.5-flash-lite",
+    "variant": "full",
+    "questions_file": "questions_natural.json",
+    "questions": 50,
+    "execution_accuracy_pct": 82.0,
+    "accuracy_by_difficulty_pct": {
+      "easy": 100.0,
+      "medium": 83.3,
+      "hard": 57.1
+    },
+    "latency_p50_s": 1.56,
+    "latency_p95_s": 5.32,
+    "avg_prompt_tokens": 1949,
+    "avg_output_tokens": 89,
+    "avg_cost_usd_paid_tier": null,
+    "cost_note": "free tier bills $0; cost uses paid-tier list prices, ignoring cheaper cached input"
+  },
+  "nl2sql_holdout": {
+    "model": "gemini-3.5-flash-lite",
+    "variant": "full",
+    "questions_file": "questions_holdout.json",
+    "questions": 30,
+    "execution_accuracy_pct": 76.7,
+    "accuracy_by_difficulty_pct": {
+      "easy": 100.0,
+      "medium": 80.0,
+      "hard": 50.0
+    },
+    "latency_p50_s": 2.15,
+    "latency_p95_s": 3.99,
+    "avg_prompt_tokens": 1953,
+    "avg_output_tokens": 95,
+    "avg_cost_usd_paid_tier": null,
+    "cost_note": "free tier bills $0; cost uses paid-tier list prices, ignoring cheaper cached input"
   }
 }

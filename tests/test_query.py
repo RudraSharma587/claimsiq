@@ -99,3 +99,20 @@ def test_missing_api_key_returns_503(claims_db, monkeypatch):
 def test_retryable_model_errors_pass_through(claims_db, error, status):
     response, _ = ask(claims_db, error)
     assert response.status_code == status
+
+
+def test_without_retry_the_first_guard_rejection_is_final(claims_db):
+    llm = FakeLLM("DROP TABLE inpatient_claims")
+    with TestClient(create_app(claims_db, llm=llm, attempts=1)) as client:
+        response = client.post("/query", json={"question": "Drop it"})
+    assert response.status_code == 400
+    assert len(llm.calls) == 1
+
+
+def test_schema_notes_can_be_left_out_of_the_prompt(claims_db):
+    llm = FakeLLM("SELECT 1")
+    with TestClient(create_app(claims_db, llm=llm, schema_notes=False)) as client:
+        client.post("/query", json={"question": "Anything"})
+    system = llm.calls[0]["config"].system_instruction
+    assert "one row per beneficiary per calendar year" not in system
+    assert "beneficiary_summary:" in system and "clm_pmt_amt DECIMAL" in system

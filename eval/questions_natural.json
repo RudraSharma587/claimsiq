@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "question": "How many Medicare beneficiaries did we have in 2008?",
+    "sql": "SELECT count(*) FROM beneficiary_summary WHERE year = 2008"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "question": "How many unique beneficiaries are in the data overall?",
+    "sql": "SELECT count(DISTINCT desynpuf_id) FROM beneficiary_summary"
+  },
+  {
+    "id": 3,
+    "difficulty": "easy",
+    "question": "What's the total amount Medicare paid for hospital stays?",
+    "sql": "SELECT sum(clm_pmt_amt) FROM inpatient_claims"
+  },
+  {
+    "id": 4,
+    "difficulty": "easy",
+    "question": "How many women were enrolled in 2009?",
+    "sql": "SELECT count(*) FROM beneficiary_summary WHERE year = 2009 AND bene_sex_ident_cd = '2'"
+  },
+  {
+    "id": 5,
+    "difficulty": "easy",
+    "question": "How many prescriptions were filled in 2010?",
+    "sql": "SELECT count(*) FROM prescription_drug_events WHERE year(srvc_dt) = 2010"
+  },
+  {
+    "id": 6,
+    "difficulty": "easy",
+    "question": "What does Medicare pay on average for an outpatient claim?",
+    "sql": "SELECT avg(clm_pmt_amt) FROM outpatient_claims"
+  },
+  {
+    "id": 7,
+    "difficulty": "easy",
+    "question": "How many diabetics were there in 2010?",
+    "sql": "SELECT count(*) FROM beneficiary_summary WHERE year = 2010 AND sp_diabetes"
+  },
+  {
+    "id": 8,
+    "difficulty": "easy",
+    "question": "How many people were hospitalized at least once?",
+    "sql": "SELECT count(DISTINCT desynpuf_id) FROM inpatient_claims"
+  },
+  {
+    "id": 9,
+    "difficulty": "easy",
+    "question": "What's the biggest single outpatient payment?",
+    "sql": "SELECT max(clm_pmt_amt) FROM outpatient_claims"
+  },
+  {
+    "id": 10,
+    "difficulty": "easy",
+    "question": "How many beneficiaries died in 2009?",
+    "sql": "SELECT count(*) FROM beneficiary_summary WHERE year = 2009 AND bene_death_dt IS NOT NULL"
+  },
+  {
+    "id": 11,
+    "difficulty": "easy",
+    "question": "How much did patients pay out of pocket for prescriptions in total?",
+    "sql": "SELECT sum(ptnt_pay_amt) FROM prescription_drug_events"
+  },
+  {
+    "id": 12,
+    "difficulty": "easy",
+    "question": "How many physician claims were there in 2008?",
+    "sql": "SELECT count(*) FROM carrier_claims WHERE year(clm_from_dt) = 2008"
+  },
+  {
+    "id": 13,
+    "difficulty": "easy",
+    "question": "How many people had kidney failure (ESRD) in 2008?",
+    "sql": "SELECT count(*) FROM beneficiary_summary WHERE year = 2008 AND bene_esrd_ind"
+  },
+  {
+    "id": 14,
+    "difficulty": "easy",
+    "question": "On average, how many days does a prescription last?",
+    "sql": "SELECT avg(days_suply_num) FROM prescription_drug_events"
+  },
+  {
+    "id": 15,
+    "difficulty": "easy",
+    "question": "How many outpatient claims did Medicare pay nothing for?",
+    "sql": "SELECT count(*) FROM outpatient_claims WHERE clm_pmt_amt = 0"
+  },
+  {
+    "id": 16,
+    "difficulty": "easy",
+    "question": "When was the first hospital admission in the data?",
+    "sql": "SELECT min(clm_admsn_dt) FROM inpatient_claims"
+  },
+  {
+    "id": 17,
+    "difficulty": "easy",
+    "question": "How many different hospitals show up in the inpatient claims?",
+    "sql": "SELECT count(DISTINCT prvdr_num) FROM inpatient_claims"
+  },
+  {
+    "id": 18,
+    "difficulty": "easy",
+    "question": "How many people in the 2010 population were born before 1930?",
+    "sql": "SELECT count(*) FROM beneficiary_summary WHERE year = 2010 AND bene_birth_dt < DATE '1930-01-01'"
+  },
+  {
+    "id": 19,
+    "difficulty": "medium",
+    "question": "Show total hospital spending by year.",
+    "sql": "SELECT year(clm_from_dt) AS year, sum(clm_pmt_amt) AS paid FROM inpatient_claims GROUP BY 1 ORDER BY 1"
+  },
+  {
+    "id": 20,
+    "difficulty": "medium",
+    "question": "What are the 5 most expensive diagnoses for hospital stays, and what did each cost?",
+    "sql": "SELECT icd9_dgns_cd_1, sum(clm_pmt_amt) AS paid FROM inpatient_claims WHERE icd9_dgns_cd_1 IS NOT NULL GROUP BY 1 ORDER BY 2 DESC LIMIT 5"
+  },
+  {
+    "id": 21,
+    "difficulty": "medium",
+    "question": "What's the average length of a hospital stay in days?",
+    "sql": "SELECT avg(nch_bene_dschrg_dt - clm_admsn_dt) FROM inpatient_claims"
+  },
+  {
+    "id": 22,
+    "difficulty": "medium",
+    "question": "What was total drug spending by year?",
+    "sql": "SELECT year(srvc_dt) AS year, sum(tot_rx_cst_amt) AS cost FROM prescription_drug_events GROUP BY 1 ORDER BY 1"
+  },
+  {
+    "id": 23,
+    "difficulty": "medium",
+    "question": "Break down the 2010 population by sex code.",
+    "sql": "SELECT bene_sex_ident_cd, count(*) FROM beneficiary_summary WHERE year = 2010 GROUP BY 1"
+  },
+  {
+    "id": 24,
+    "difficulty": "medium",
+    "question": "How much did Medicare spend on outpatient care in 2009 for people with heart failure?",
+    "sql": "SELECT sum(o.clm_pmt_amt) FROM outpatient_claims o JOIN beneficiary_summary b ON b.desynpuf_id = o.desynpuf_id AND b.year = 2009 WHERE year(o.clm_from_dt) = 2009 AND b.sp_chf"
+  },
+  {
+    "id": 25,
+    "difficulty": "medium",
+    "question": "On average, how many hospital claims does each hospitalized patient have?",
+    "sql": "SELECT count(*) / count(DISTINCT desynpuf_id) FROM inpatient_claims"
+  },
+  {
+    "id": 26,
+    "difficulty": "medium",
+    "question": "Which hospital got paid the most for inpatient care, and how much?",
+    "sql": "SELECT prvdr_num, sum(clm_pmt_amt) AS paid FROM inpatient_claims GROUP BY 1 ORDER BY 2 DESC LIMIT 1"
+  },
+  {
+    "id": 27,
+    "difficulty": "medium",
+    "question": "How many hospital admissions were there each month in 2009?",
+    "sql": "SELECT month(clm_admsn_dt) AS month, count(DISTINCT clm_id) FROM inpatient_claims WHERE year(clm_admsn_dt) = 2009 GROUP BY 1 ORDER BY 1"
+  },
+  {
+    "id": 28,
+    "difficulty": "medium",
+    "question": "How many people had both diabetes and heart failure in 2008?",
+    "sql": "SELECT count(*) FROM beneficiary_summary WHERE year = 2008 AND sp_diabetes AND sp_chf"
+  },
+  {
+    "id": 29,
+    "difficulty": "medium",
+    "question": "What did Medicare pay for physician and supplier claims in 2010?",
+    "sql": "SELECT sum(clm_pmt_amt) FROM carrier_claims WHERE year(clm_from_dt) = 2010"
+  },
+  {
+    "id": 30,
+    "difficulty": "medium",
+    "question": "Which 3 states had the highest inpatient reimbursement in 2008, and how much?",
+    "sql": "SELECT sp_state_code, sum(medreimb_ip) AS total FROM beneficiary_summary WHERE year = 2008 GROUP BY 1 ORDER BY 2 DESC LIMIT 3"
+  },
+  {
+    "id": 31,
+    "difficulty": "medium",
+    "question": "What percent of people had depression in 2009?",
+    "sql": "SELECT 100.0 * count(*) FILTER (WHERE sp_depressn) / count(*) FROM beneficiary_summary WHERE year = 2009"
+  },
+  {
+    "id": 32,
+    "difficulty": "medium",
+    "question": "How many hospital stays lasted more than 10 days?",
+    "sql": "SELECT count(*) FROM inpatient_claims WHERE nch_bene_dschrg_dt - clm_admsn_dt > 10"
+  },
+  {
+    "id": 33,
+    "difficulty": "medium",
+    "question": "What was the average cost of a prescription each year?",
+    "sql": "SELECT year(srvc_dt) AS year, avg(tot_rx_cst_amt) FROM prescription_drug_events GROUP BY 1 ORDER BY 1"
+  },
+  {
+    "id": 34,
+    "difficulty": "medium",
+    "question": "How many people had an outpatient visit in 2010?",
+    "sql": "SELECT count(DISTINCT desynpuf_id) FROM outpatient_claims WHERE year(clm_from_dt) = 2010"
+  },
+  {
+    "id": 35,
+    "difficulty": "medium",
+    "question": "How many beneficiaries had no chronic conditions in 2009?",
+    "sql": "SELECT count(*) FROM beneficiary_summary WHERE year = 2009 AND NOT (sp_alzhdmta OR sp_chf OR sp_chrnkidn OR sp_cncr OR sp_copd OR sp_depressn OR sp_diabetes OR sp_ischmcht OR sp_osteoprs OR sp_ra_oa OR sp_strketia)"
+  },
+  {
+    "id": 36,
+    "difficulty": "medium",
+    "question": "How much was paid for hospital stays whose first procedure code starts with 00?",
+    "sql": "SELECT sum(clm_pmt_amt) FROM inpatient_claims WHERE icd9_prcdr_cd_1 LIKE '00%'"
+  },
+  {
+    "id": 37,
+    "difficulty": "hard",
+    "question": "How many hospital stays were followed by a readmission within 30 days?",
+    "sql": "WITH stays AS (SELECT desynpuf_id, clm_id, min(clm_admsn_dt) AS admit_dt, max(nch_bene_dschrg_dt) AS discharge_dt, sum(clm_pmt_amt) AS paid FROM inpatient_claims GROUP BY desynpuf_id, clm_id), ordered AS (SELECT *, lead(admit_dt) OVER (PARTITION BY desynpuf_id ORDER BY admit_dt, clm_id) AS next_admit FROM stays) SELECT count(*) FROM ordered WHERE next_admit - discharge_dt BETWEEN 0 AND 30"
+  },
+  {
+    "id": 38,
+    "difficulty": "hard",
+    "question": "What percent of hospital spending went to people 85 and older, by year?",
+    "sql": "SELECT b.year, 100.0 * sum(i.clm_pmt_amt) FILTER (WHERE b.year - year(b.bene_birth_dt) >= 85) / sum(i.clm_pmt_amt) AS pct FROM inpatient_claims i JOIN beneficiary_summary b ON b.desynpuf_id = i.desynpuf_id AND b.year = year(i.clm_from_dt) GROUP BY 1 ORDER BY 1"
+  },
+  {
+    "id": 39,
+    "difficulty": "hard",
+    "question": "Who are the 5 costliest patients for hospital plus outpatient care, and what did each cost?",
+    "sql": "SELECT desynpuf_id, sum(clm_pmt_amt) AS paid FROM (SELECT desynpuf_id, clm_pmt_amt FROM inpatient_claims UNION ALL SELECT desynpuf_id, clm_pmt_amt FROM outpatient_claims) GROUP BY 1 ORDER BY 2 DESC LIMIT 5"
+  },
+  {
+    "id": 40,
+    "difficulty": "hard",
+    "question": "In 2009, what was the average hospital claim payment for patients with heart failure versus without? Return the heart-failure flag and the average.",
+    "sql": "SELECT b.sp_chf, avg(i.clm_pmt_amt) FROM inpatient_claims i JOIN beneficiary_summary b ON b.desynpuf_id = i.desynpuf_id AND b.year = 2009 WHERE year(i.clm_from_dt) = 2009 GROUP BY 1"
+  },
+  {
+    "id": 41,
+    "difficulty": "hard",
+    "question": "How many 2008 beneficiaries were no longer in the data by 2010?",
+    "sql": "SELECT count(*) FROM (SELECT desynpuf_id FROM beneficiary_summary WHERE year = 2008 EXCEPT SELECT desynpuf_id FROM beneficiary_summary WHERE year = 2010)"
+  },
+  {
+    "id": 42,
+    "difficulty": "hard",
+    "question": "How many chronic conditions does the average person have in 2010?",
+    "sql": "SELECT avg(sp_alzhdmta::INTEGER + sp_chf::INTEGER + sp_chrnkidn::INTEGER + sp_cncr::INTEGER + sp_copd::INTEGER + sp_depressn::INTEGER + sp_diabetes::INTEGER + sp_ischmcht::INTEGER + sp_osteoprs::INTEGER + sp_ra_oa::INTEGER + sp_strketia::INTEGER) FROM beneficiary_summary WHERE year = 2010"
+  },
+  {
+    "id": 43,
+    "difficulty": "hard",
+    "question": "How did outpatient spending change year over year, in percent?",
+    "sql": "WITH y AS (SELECT year(clm_from_dt) AS year, sum(clm_pmt_amt) AS paid FROM outpatient_claims GROUP BY 1) SELECT year, 100.0 * (paid - lag(paid) OVER (ORDER BY year)) / lag(paid) OVER (ORDER BY year) AS pct_change FROM y ORDER BY year"
+  },
+  {
+    "id": 44,
+    "difficulty": "hard",
+    "question": "How much did Medicare pay for readmissions within 30 days?",
+    "sql": "WITH stays AS (SELECT desynpuf_id, clm_id, min(clm_admsn_dt) AS admit_dt, max(nch_bene_dschrg_dt) AS discharge_dt, sum(clm_pmt_amt) AS paid FROM inpatient_claims GROUP BY desynpuf_id, clm_id), ordered AS (SELECT *, lag(discharge_dt) OVER (PARTITION BY desynpuf_id ORDER BY admit_dt, clm_id) AS prev_discharge FROM stays) SELECT sum(paid) FROM ordered WHERE admit_dt - prev_discharge BETWEEN 0 AND 30"
+  },
+  {
+    "id": 45,
+    "difficulty": "hard",
+    "question": "Break down 2009 hospital spending by age group: under 65, 65-74, 75-84 and 85+, labelled by each group's lower age.",
+    "sql": "SELECT CASE WHEN b.age < 65 THEN 0 WHEN b.age < 75 THEN 65 WHEN b.age < 85 THEN 75 ELSE 85 END AS band, sum(i.clm_pmt_amt) FROM inpatient_claims i JOIN (SELECT desynpuf_id, 2009 - year(bene_birth_dt) AS age FROM beneficiary_summary WHERE year = 2009) b ON b.desynpuf_id = i.desynpuf_id WHERE year(i.clm_from_dt) = 2009 GROUP BY 1 ORDER BY 1"
+  },
+  {
+    "id": 46,
+    "difficulty": "hard",
+    "question": "How many patients were hospitalized more than 5 times?",
+    "sql": "SELECT count(*) FROM (SELECT desynpuf_id FROM inpatient_claims GROUP BY 1 HAVING count(DISTINCT clm_id) > 5)"
+  },
+  {
+    "id": 47,
+    "difficulty": "hard",
+    "question": "What's the median hospital payment each year?",
+    "sql": "SELECT year(clm_from_dt) AS year, median(clm_pmt_amt) FROM inpatient_claims GROUP BY 1 ORDER BY 1"
+  },
+  {
+    "id": 48,
+    "difficulty": "hard",
+    "question": "What did Medicare spend in total on hospital, outpatient and physician claims in 2010?",
+    "sql": "SELECT (SELECT sum(clm_pmt_amt) FROM inpatient_claims WHERE year(clm_from_dt) = 2010) + (SELECT sum(clm_pmt_amt) FROM outpatient_claims WHERE year(clm_from_dt) = 2010) + (SELECT sum(clm_pmt_amt) FROM carrier_claims WHERE year(clm_from_dt) = 2010)"
+  },
+  {
+    "id": 49,
+    "difficulty": "hard",
+    "question": "In 2009, what percent of diabetics' prescriptions had an out-of-pocket payment?",
+    "sql": "SELECT 100.0 * count(*) FILTER (WHERE p.ptnt_pay_amt > 0) / count(*) FROM prescription_drug_events p JOIN beneficiary_summary b ON b.desynpuf_id = p.desynpuf_id AND b.year = 2009 WHERE year(p.srvc_dt) = 2009 AND b.sp_diabetes"
+  },
+  {
+    "id": 50,
+    "difficulty": "hard",
+    "question": "What was the average total Medicare reimbursement per person in 2009, by sex code?",
+    "sql": "SELECT bene_sex_ident_cd, avg(medreimb_ip + medreimb_op + medreimb_car) FROM beneficiary_summary WHERE year = 2009 GROUP BY 1"
+  }
+]

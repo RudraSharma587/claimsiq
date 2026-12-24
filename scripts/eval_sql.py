@@ -1,10 +1,21 @@
 """Stage 5: execution accuracy of POST /query on 50 hand-written questions.
 
+Usage: python scripts/eval_sql.py [--variant full|no_retry|no_schema_notes]
+                                  [--questions questions.json|questions_natural.json
+                                               |questions_holdout.json]
+                                  [--tag v2]
+The variants are ablations: the retry loop off, or the table descriptions
+removed from the prompt. questions_natural.json asks the same 50 questions the
+way a user would, without spelled-out definitions, against the same answers.
+questions_holdout.json holds 30 new questions written before any prompt change;
+--tag keeps a later version's results and log apart from earlier ones.
+
 A question counts as correct when the endpoint's rows equal the gold query's
 rows: as a multiset, or in order when the gold query ends in ORDER BY.
 Numbers are compared at 2 decimals and column order may differ.
 """
 
+import argparse
 import json
 import os
 import statistics
@@ -24,8 +35,12 @@ from app.nl2sql import MODEL
 from app.results import record
 
 ROOT = Path(__file__).resolve().parents[1]
-QUESTIONS = ROOT / "eval" / "questions.json"
-LOG = ROOT / "eval" / "sql_eval_log.json"
+EVAL_DIR = ROOT / "eval"
+VARIANTS = {
+    "full": {},
+    "no_retry": {"attempts": 1},
+    "no_schema_notes": {"schema_notes": False},
+}
 # Paid-tier list prices, USD per million tokens; the free tier bills $0.
 # https://ai.google.dev/gemini-api/docs/pricing
 PRICE_PER_MTOK = {
@@ -106,8 +121,8 @@ def post_with_backoff(client: TestClient, question: str):
             return response, latency
         if wait is None:
             sys.exit("Gemini still busy or rate limited after waiting. Answers so "
-                     "far are saved in eval/sql_eval_log.json; run again later to "
-                     "resume (same GEMINI_MODEL).")
+                     "far are saved in eval/; run the same command later to resume "
+                     "(same GEMINI_MODEL).")
         print(f"    Gemini busy ({response.status_code}), waiting {wait}s")
         time.sleep(wait)
 
@@ -116,22 +131,33 @@ def accuracy(rows: list[dict]) -> float:
     return round(100 * sum(row["correct"] for row in rows) / len(rows), 1)
 
 
-def answered_so_far() -> list[dict]:
+def answered_so_far(log_path: Path) -> list[dict]:
     """Rows already in the log for this model: a stopped run resumes there."""
-    if not LOG.exists():
+    if not log_path.exists():
         return []
-    return [row for row in json.loads(LOG.read_text()) if row.get("model") == MODEL]
+    rows = json.loads(log_path.read_text())
+    return [row for row in rows if row.get("model") == MODEL]
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--variant", choices=VARIANTS, default="full")
+    parser.add_argument("--questions", default="questions.json")
+    parser.add_argument("--tag", default="")
+    args = parser.parse_args()
     if not os.environ.get("GEMINI_API_KEY"):
         sys.exit("GEMINI_API_KEY is not set: this eval calls Gemini.")
-    items = json.loads(QUESTIONS.read_text())
-    log = answered_so_far()
+    question_set = Path(args.questions).stem.removeprefix("questions").lstrip("_")
+    variant = args.variant if args.variant != "full" else ""
+    run = "_".join(filter(None, ["nl2sql", variant, question_set, args.tag]))
+    log_path = EVAL_DIR / ("sql_eval_log.json" if run == "nl2sql"
+                           else f"{run}_log.json")
+    items = json.loads((EVAL_DIR / args.questions).read_text())
+    log = answered_so_far(log_path)
     done = {row["id"] for row in log}
     if done:
         print(f"resuming: {len(done)} of {len(items)} already answered by {MODEL}")
-    app = create_app()
+    app = create_app(**VARIANTS[args.variant])
     with TestClient(app) as client:
         db, writer = app.state.db, app.state.writer
         for item in items:
@@ -155,7 +181,7 @@ def main() -> None:
                 "cost_usd": cost_usd(used),
                 "sql": body.get("sql", body.get("detail")),
             })
-            LOG.write_text(json.dumps(log, indent=2) + "\n")
+            log_path.write_text(json.dumps(log, indent=2) + "\n")
             print(f"{item['id']:>3} {item['difficulty']:<6} "
                   f"{'correct' if correct else 'WRONG':<8} {latency:6.2f}s")
 
@@ -165,6 +191,8 @@ def main() -> None:
     total_cost = None if None in costs else sum(costs)
     summary = {
         "model": MODEL,
+        "variant": args.variant,
+        "questions_file": args.questions,
         "questions": len(log),
         "execution_accuracy_pct": accuracy(log),
         "accuracy_by_difficulty_pct": {
@@ -180,7 +208,7 @@ def main() -> None:
         "cost_note": "free tier bills $0; cost uses paid-tier list prices, "
                      "ignoring cheaper cached input",
     }
-    record("nl2sql", summary)
+    record(run, summary)
     print(json.dumps(summary, indent=2))
 
 

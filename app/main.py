@@ -110,7 +110,9 @@ def records(columns: list[str], rows: list[tuple]) -> list[dict[str, Any]]:
     ]
 
 
-def create_app(db_path: Path = DB_PATH, llm=None) -> FastAPI:
+def create_app(
+    db_path: Path = DB_PATH, llm=None, attempts: int = 2, schema_notes: bool = True
+) -> FastAPI:
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         db = Database(db_path)
@@ -118,7 +120,7 @@ def create_app(db_path: Path = DB_PATH, llm=None) -> FastAPI:
         client = llm
         if client is None and os.environ.get("GEMINI_API_KEY"):
             client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-        app.state.writer = client and SqlWriter(client, describe_schema(db))
+        app.state.writer = client and SqlWriter(client, describe_schema(db, schema_notes))
         yield
         db.close()
 
@@ -151,7 +153,7 @@ def create_app(db_path: Path = DB_PATH, llm=None) -> FastAPI:
         if writer is None:
             raise HTTPException(503, "GEMINI_API_KEY is not set")
         failed = None
-        for attempt in (1, 2):
+        for attempt in range(1, attempts + 1):
             try:
                 sql = await writer.write(body.question, failed)
             except genai_errors.APIError as error:
@@ -161,7 +163,7 @@ def create_app(db_path: Path = DB_PATH, llm=None) -> FastAPI:
                 safe_sql = validate(sql)
             except GuardError as error:
                 failed = (sql, f"rejected by the SQL guard: {error}")
-                if attempt == 2:
+                if attempt == attempts:
                     raise HTTPException(400, {"reason": failed[1], "sql": sql}) from None
                 continue
             try:
@@ -170,7 +172,7 @@ def create_app(db_path: Path = DB_PATH, llm=None) -> FastAPI:
                 raise HTTPException(504, str(error)) from None
             except duckdb.Error as error:
                 failed = (sql, f"DuckDB error: {error}")
-                if attempt == 2:
+                if attempt == attempts:
                     raise HTTPException(422, {"reason": failed[1], "sql": safe_sql}) from None
                 continue
             return QueryResponse(
