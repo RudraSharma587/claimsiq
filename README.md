@@ -1,6 +1,6 @@
 # ClaimsIQ
 
-ClaimsIQ lets analysts explore synthetic Medicare claims through a FastAPI service. They can query costs, diagnoses and utilisation directly, or ask a question in English and inspect the SQL behind the answer. A separate CatBoost experiment evaluates 30-day readmission risk on beneficiaries excluded from development.
+ClaimsIQ lets analysts explore synthetic Medicare claims through a FastAPI service. They can query costs, diagnoses and utilisation directly, or ask a question in English and inspect the SQL behind the answer. An optional local API scores eligible synthetic hospital stays with CatBoost and explains the three largest feature contributions.
 
 **Python · DuckDB · FastAPI · SQLGlot · Gemini · CatBoost**
 
@@ -11,6 +11,42 @@ ClaimsIQ lets analysts explore synthetic Medicare claims through a FastAPI servi
 | How well did the V1 model rank stays in a separate sample? | ROC-AUC **0.6515** across 38,501 stays from 27,785 beneficiaries | [Sample 2 results](benchmarks/sample2.json) |
 
 All data comes from [CMS DE-SynPUF, 2008–2010](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf). These synthetic benchmarks support engineering evaluation only. Do not use them for patient care.
+
+## Local prediction API · Fix 30
+
+The [prediction service](fix30/README.md) adds `POST /predict-readmission` to the original routes. Send a beneficiary ID and stay ID from the generated example to get a calibrated 30-day probability, risk decile, model version and three signed SHAP contributions. Use localhost only. The service has no authentication.
+
+The single tuned CatBoost model trained on 183,954 stays and used 38,562 Sample 7 stays for calibration. On 38,501 synthetic Sample 2 stays, [ROC-AUC was 0.6679 and top-decile lift was 2.31×](benchmarks/fix30/metrics.json). Both samples informed earlier experiments. Across [100 warm in-process requests](benchmarks/fix30/latency.json), median latency was 7.35 ms and p95 was 17.09 ms. Network time is excluded.
+
+After the [local setup](#run-locally) and [Sample 1–7 preparation](validation/FIX17.md), run these commands from the checkout. The export builds local model files and the indexed feature database.
+
+```sh
+python fix30/export.py
+python -m fix30.verify
+python -m uvicorn fix30.api:app --host 127.0.0.1 --port 8000
+```
+
+Open [interactive API documentation](http://127.0.0.1:8000/docs). Verification prints the example request file location. Analytics queries use Sample 1 and predictions use Sample 2.
+
+## Stay-level SQL evaluation · Fixes 29, 29B and 35
+
+The [stay-level experiment](fix29/README.md) groups 66,773 inpatient segments into 66,705 stays. [Fix 29B](fix29b/run_fix29b.py) clarifies claim start dates, admission dates, grouping and output columns. These changes run inside evaluation scripts and leave the default API prompt unchanged.
+
+| Gemini 3.5 Flash Lite run | Correct | Hard | Median latency |
+|---|---:|---:|---:|
+| Original holdout | 23/30 | 5/10 | 2.15 s |
+| Stay table | 25/30 | 7/10 | 1.10 s |
+| Revised instructions | 27/30 | 8/10 | 0.76 s |
+
+The last two rows come from local console summaries after inspecting failures. These are regression results. Latencies exclude backoff. [Fix 35](fix35/README.md) provides 50 fresh questions with no reported model score yet.
+
+```sh
+python fix29/run_fix29.py
+python fix29b/run_fix29b.py
+python fix35/run_fix35.py
+```
+
+These commands run offline with the Sample 1 warehouse. Only add `--gemini` to an evaluation command when you intend to use API quota.
 
 ## V2 readmission benchmarks
 
@@ -100,7 +136,7 @@ python validation/run_fix15.py
 python validation/run_fix16.py
 ```
 
-The first command generates out-of-fold SHAP and calibration reports. The second downloads [Sample 2](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf/de10-sample-2) separately and writes validation/sample2_results.json once. The [published summary](benchmarks/sample2.json) records the original run. CatBoost is fitted offline. The API does not serve predictions. The saved XGBoost artifact belongs to the earlier baseline.
+The first command generates out-of-fold SHAP and calibration reports. The second downloads [Sample 2](https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-claims-synthetic-public-use-files/cms-2008-2010-data-entrepreneurs-synthetic-public-use-file-de-synpuf/de10-sample-2) separately and writes validation/sample2_results.json once. The [published summary](benchmarks/sample2.json) records the original run. The original API serves analytics. Use the Fix 30 entry point for predictions. The saved XGBoost artifact belongs to the earlier baseline.
 
 For optional Gemini evaluation, use a fresh tag to avoid resuming older logs. These requests consume API quota.
 

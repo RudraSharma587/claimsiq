@@ -15,3 +15,11 @@ catboost_info/
 validation/development_*
 validation/sample2_results.json
 fix[0-9]*/
+
+# Published experiments. Exported models and local warehouses stay under data/.
+!/fix29/
+!/fix29b/
+!/fix30/
+!/fix35/
+!/benchmarks/fix30/
+*.cbm

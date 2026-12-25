@@ -1,0 +1,15 @@
+{
+  "lookup": {
+    "p50_ms": 1.2949,
+    "p95_ms": 3.0637
+  },
+  "score_including_lookup_and_shap": {
+    "p50_ms": 4.9906,
+    "p95_ms": 11.4276
+  },
+  "in_process_http": {
+    "p50_ms": 7.3547,
+    "p95_ms": 17.0872
+  },
+  "requests": 100
+}

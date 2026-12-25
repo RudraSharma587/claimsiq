@@ -1,0 +1,302 @@
+[
+  {
+    "id": 3501,
+    "difficulty": "easy",
+    "question": "How many hospital stays involved multiple claim segments?",
+    "sql": "select count(*) from hospital_stays where segment_count>1"
+  },
+  {
+    "id": 3502,
+    "difficulty": "easy",
+    "question": "How many stays ended on the day of admission?",
+    "sql": "select count(*) from hospital_stays where length_days=0"
+  },
+  {
+    "id": 3503,
+    "difficulty": "easy",
+    "question": "What was the largest total Medicare payment for a single hospital stay?",
+    "sql": "select max(paid) from hospital_stays"
+  },
+  {
+    "id": 3504,
+    "difficulty": "easy",
+    "question": "How many distinct patients had a stay lasting at least 21 days?",
+    "sql": "select count(distinct desynpuf_id) from hospital_stays where length_days>=21"
+  },
+  {
+    "id": 3505,
+    "difficulty": "easy",
+    "question": "How many stays had a negative gap from the preceding discharge?",
+    "sql": "select count(*) from hospital_stays where gap_days<0"
+  },
+  {
+    "id": 3506,
+    "difficulty": "easy",
+    "question": "How many beneficiaries had all 12 months of Part B coverage in 2010?",
+    "sql": "select count(*) from beneficiary_summary where year=2010 and bene_smi_cvrage_tot_mons=12"
+  },
+  {
+    "id": 3507,
+    "difficulty": "easy",
+    "question": "How many 2008 beneficiaries had at least one month of HMO coverage?",
+    "sql": "select count(*) from beneficiary_summary where year=2008 and bene_hmo_cvrage_tot_mons>0"
+  },
+  {
+    "id": 3508,
+    "difficulty": "easy",
+    "question": "How many different birth years appear in the beneficiary data?",
+    "sql": "select count(distinct year(bene_birth_dt)) from beneficiary_summary"
+  },
+  {
+    "id": 3509,
+    "difficulty": "easy",
+    "question": "How many outpatient records lack a principal diagnosis?",
+    "sql": "select count(*) from outpatient_claims where icd9_dgns_cd_1 is null"
+  },
+  {
+    "id": 3510,
+    "difficulty": "easy",
+    "question": "How many different providers billed for outpatient care in 2008 by claim start?",
+    "sql": "select count(distinct prvdr_num) from outpatient_claims where year(clm_from_dt)=2008"
+  },
+  {
+    "id": 3511,
+    "difficulty": "easy",
+    "question": "How many prescription fills supplied at least 90 days of medication?",
+    "sql": "select count(*) from prescription_drug_events where days_suply_num>=90"
+  },
+  {
+    "id": 3512,
+    "difficulty": "easy",
+    "question": "How many days had at least one prescription fill across the dataset?",
+    "sql": "select count(distinct srvc_dt) from prescription_drug_events"
+  },
+  {
+    "id": 3513,
+    "difficulty": "easy",
+    "question": "What was the median patient payment per prescription fill?",
+    "sql": "select median(ptnt_pay_amt) from prescription_drug_events"
+  },
+  {
+    "id": 3514,
+    "difficulty": "easy",
+    "question": "How many carrier claim records began and ended on the same date?",
+    "sql": "select count(*) from carrier_claims where clm_from_dt=clm_thru_dt"
+  },
+  {
+    "id": 3515,
+    "difficulty": "easy",
+    "question": "How many distinct beneficiaries have any carrier claim paying over 1000 dollars from Medicare?",
+    "sql": "select count(distinct desynpuf_id) from carrier_claims where clm_pmt_amt>1000"
+  },
+  {
+    "id": 3516,
+    "difficulty": "medium",
+    "question": "For each segment count, give the segment count and number of hospital stays, in ascending order.",
+    "sql": "select segment_count,count(*) from hospital_stays group by 1 order by 1"
+  },
+  {
+    "id": 3517,
+    "difficulty": "medium",
+    "question": "How many stays crossed a calendar year boundary between admission and discharge?",
+    "sql": "select count(*) from hospital_stays where year(admit_dt)<>year(discharge_dt)"
+  },
+  {
+    "id": 3518,
+    "difficulty": "medium",
+    "question": "How many patients had a return admission within 1 to 7 days of the preceding discharge, excluding same-day returns?",
+    "sql": "select count(distinct desynpuf_id) from hospital_stays where gap_days between 1 and 7"
+  },
+  {
+    "id": 3519,
+    "difficulty": "medium",
+    "question": "What percentage of all stays lasted at least a week?",
+    "sql": "select 100.0*avg(case when length_days>=7 then 1 else 0 end) from hospital_stays"
+  },
+  {
+    "id": 3520,
+    "difficulty": "medium",
+    "question": "Give discharge year and average stay length for each discharge year, earliest first.",
+    "sql": "select year(discharge_dt),avg(length_days) from hospital_stays group by 1 order by 1"
+  },
+  {
+    "id": 3521,
+    "difficulty": "medium",
+    "question": "For each admission year, report the year and total Medicare payments on stays lasting 14 days or longer, earliest first.",
+    "sql": "select year(admit_dt),sum(paid) from hospital_stays where length_days>=14 group by 1 order by 1"
+  },
+  {
+    "id": 3522,
+    "difficulty": "medium",
+    "question": "Which five nonmissing inpatient DRG codes appear on the most raw segments? Return code and count, highest first, breaking ties by ascending code.",
+    "sql": "select clm_drg_cd,count(*) from inpatient_claims where clm_drg_cd is not null group by 1 order by 2 desc,1 limit 5"
+  },
+  {
+    "id": 3523,
+    "difficulty": "medium",
+    "question": "Give the year and count of beneficiaries with both COPD and depression for each year in order.",
+    "sql": "select year,count(*) from beneficiary_summary where sp_copd and sp_depressn group by 1 order by 1"
+  },
+  {
+    "id": 3524,
+    "difficulty": "medium",
+    "question": "What percentage of 2010 beneficiaries had both full-year Part A and full-year Part B coverage?",
+    "sql": "select 100.0*avg(case when bene_hi_cvrage_tot_mons=12 and bene_smi_cvrage_tot_mons=12 then 1 else 0 end) from beneficiary_summary where year=2010"
+  },
+  {
+    "id": 3525,
+    "difficulty": "medium",
+    "question": "For each year give the year and sum of outpatient beneficiary responsibility from annual summaries, earliest first.",
+    "sql": "select year,sum(benres_op) from beneficiary_summary group by 1 order by 1"
+  },
+  {
+    "id": 3526,
+    "difficulty": "medium",
+    "question": "Which five state codes had the highest average annual carrier reimbursement in the 2009 summary? Return state and average, highest first, ties by state ascending.",
+    "sql": "select sp_state_code,avg(medreimb_car) from beneficiary_summary where year=2009 group by 1 order by 2 desc,1 limit 5"
+  },
+  {
+    "id": 3527,
+    "difficulty": "medium",
+    "question": "How many different people filled prescriptions on at least 10 distinct dates in 2010?",
+    "sql": "select count(*) from (select desynpuf_id from prescription_drug_events where year(srvc_dt)=2010 group by 1 having count(distinct srvc_dt)>=10)"
+  },
+  {
+    "id": 3528,
+    "difficulty": "medium",
+    "question": "For each fill year give the year and total patient payments as a percentage of total drug costs, earliest first.",
+    "sql": "select year(srvc_dt),100.0*sum(ptnt_pay_amt)/sum(tot_rx_cst_amt) from prescription_drug_events group by 1 order by 1"
+  },
+  {
+    "id": 3529,
+    "difficulty": "medium",
+    "question": "How many beneficiaries used at least five different outpatient providers during 2009 by claim start date?",
+    "sql": "select count(*) from (select desynpuf_id from outpatient_claims where year(clm_from_dt)=2009 group by 1 having count(distinct prvdr_num)>=5)"
+  },
+  {
+    "id": 3530,
+    "difficulty": "medium",
+    "question": "Which three months of 2008 had the highest carrier Medicare payments by start date? Return month number and total, highest first, earlier month first on ties.",
+    "sql": "select month(clm_from_dt),sum(clm_pmt_amt) from carrier_claims where year(clm_from_dt)=2008 group by 1 order by 2 desc,1 limit 3"
+  },
+  {
+    "id": 3531,
+    "difficulty": "hard",
+    "question": "How many patients had both an outpatient claim and a prescription fill in 2008? Use claim start date.",
+    "sql": "select count(*) from (select desynpuf_id from outpatient_claims where year(clm_from_dt)=2008 intersect select desynpuf_id from prescription_drug_events where year(srvc_dt)=2008)"
+  },
+  {
+    "id": 3532,
+    "difficulty": "hard",
+    "question": "How many 2009 summary beneficiaries had no outpatient claim starting that year?",
+    "sql": "select count(*) from beneficiary_summary b where year=2009 and not exists(select 1 from outpatient_claims o where o.desynpuf_id=b.desynpuf_id and year(o.clm_from_dt)=2009)"
+  },
+  {
+    "id": 3533,
+    "difficulty": "hard",
+    "question": "How many patients filled prescriptions in every one of the three calendar years?",
+    "sql": "select count(*) from (select desynpuf_id from prescription_drug_events group by 1 having count(distinct year(srvc_dt))=3)"
+  },
+  {
+    "id": 3534,
+    "difficulty": "hard",
+    "question": "How many patients had hospital stays admitted in at least two different calendar years, using the earliest admission date per stay?",
+    "sql": "select count(*) from (select desynpuf_id from hospital_stays group by 1 having count(distinct year(admit_dt))>=2)"
+  },
+  {
+    "id": 3535,
+    "difficulty": "hard",
+    "question": "For each fill year, return the year and count of distinct drugs dispensed to beneficiaries flagged for depression in the matching year, earliest first.",
+    "sql": "select b.year,count(distinct p.prod_srvc_id) from prescription_drug_events p join beneficiary_summary b on b.desynpuf_id=p.desynpuf_id and b.year=year(p.srvc_dt) where b.sp_depressn group by 1 order by 1"
+  },
+  {
+    "id": 3536,
+    "difficulty": "hard",
+    "question": "What was the median annual number of fills per person among people with at least one fill in 2009?",
+    "sql": "select median(n) from (select desynpuf_id,count(*) n from prescription_drug_events where year(srvc_dt)=2009 group by 1)"
+  },
+  {
+    "id": 3537,
+    "difficulty": "hard",
+    "question": "For each year give the year and mean total carrier Medicare payment per carrier user, based on claim start, earliest first.",
+    "sql": "select yr,avg(total) from (select year(clm_from_dt) yr,desynpuf_id,sum(clm_pmt_amt) total from carrier_claims group by 1,2) group by 1 order by 1"
+  },
+  {
+    "id": 3538,
+    "difficulty": "hard",
+    "question": "How many people had at least two separate 30-day return admissions across all years, including same-day returns?",
+    "sql": "select count(*) from (select desynpuf_id from hospital_stays where readmitted_30d group by 1 having count(*)>=2)"
+  },
+  {
+    "id": 3539,
+    "difficulty": "hard",
+    "question": "Of patients with a stay admitted in 2009, what percentage had at least two stays admitted that year? Assign each stay to its earliest admission.",
+    "sql": "select 100.0*avg(case when n>=2 then 1 else 0 end) from (select desynpuf_id,count(*) n from hospital_stays where year(admit_dt)=2009 group by 1)"
+  },
+  {
+    "id": 3540,
+    "difficulty": "hard",
+    "question": "Report the year and running cumulative outpatient Medicare payment through each claim start year, earliest first.",
+    "sql": "select year(clm_from_dt) yr,sum(sum(clm_pmt_amt)) over(order by year(clm_from_dt)) from outpatient_claims group by 1 order by 1"
+  },
+  {
+    "id": 3541,
+    "difficulty": "hard",
+    "question": "Which single month had the most outpatient records starting in each year? Return year, month number and count, breaking ties with the earlier month. Sort by year.",
+    "sql": "with m as (select year(clm_from_dt) yr,month(clm_from_dt) mo,count(*) n from outpatient_claims group by 1,2) select * from m qualify row_number() over(partition by yr order by n desc,mo)=1 order by yr"
+  },
+  {
+    "id": 3542,
+    "difficulty": "hard",
+    "question": "For each fill year give the year and change in total patient payments from the prior year, earliest first. Leave the first change null.",
+    "sql": "with a as (select year(srvc_dt) yr,sum(ptnt_pay_amt) total from prescription_drug_events group by 1) select yr,total-lag(total) over(order by yr) from a order by yr"
+  },
+  {
+    "id": 3543,
+    "difficulty": "hard",
+    "question": "How many people had an outpatient claim start on the same date as one of their hospital discharges?",
+    "sql": "select count(distinct s.desynpuf_id) from hospital_stays s join outpatient_claims o on s.desynpuf_id=o.desynpuf_id and s.discharge_dt=o.clm_from_dt"
+  },
+  {
+    "id": 3544,
+    "difficulty": "hard",
+    "question": "How many stays had at least one prescription fill by the patient in days 1 through 7 after discharge?",
+    "sql": "select count(*) from hospital_stays s where exists(select 1 from prescription_drug_events p where p.desynpuf_id=s.desynpuf_id and p.srvc_dt between s.discharge_dt+1 and s.discharge_dt+7)"
+  },
+  {
+    "id": 3545,
+    "difficulty": "hard",
+    "question": "For stays admitted in 2009 give the diabetes flag and median stay length by diabetes status from the 2009 summary, false first.",
+    "sql": "select b.sp_diabetes,median(s.length_days) from hospital_stays s join beneficiary_summary b using(desynpuf_id) where b.year=2009 and year(s.admit_dt)=2009 group by 1 order by 1"
+  },
+  {
+    "id": 3546,
+    "difficulty": "hard",
+    "question": "How many beneficiaries went from no diabetes flag in 2008 to a positive diabetes flag in 2009? Require a summary in both years.",
+    "sql": "select count(*) from beneficiary_summary a join beneficiary_summary b using(desynpuf_id) where a.year=2008 and b.year=2009 and not a.sp_diabetes and b.sp_diabetes"
+  },
+  {
+    "id": 3547,
+    "difficulty": "hard",
+    "question": "How many people had a 2010 carrier claim but no 2010 prescription fill? Use claim start date.",
+    "sql": "select count(*) from (select desynpuf_id from carrier_claims where year(clm_from_dt)=2010 except select desynpuf_id from prescription_drug_events where year(srvc_dt)=2010)"
+  },
+  {
+    "id": 3548,
+    "difficulty": "hard",
+    "question": "For each of the four quarters of 2009 give quarter number and the percentage of fills with at least 90 days of supply, in calendar order.",
+    "sql": "select quarter(srvc_dt),100.0*avg(case when days_suply_num>=90 then 1 else 0 end) from prescription_drug_events where year(srvc_dt)=2009 group by 1 order by 1"
+  },
+  {
+    "id": 3549,
+    "difficulty": "hard",
+    "question": "For patients with stays, what is the average of each patient's longest stay in days across the data?",
+    "sql": "select avg(longest) from (select desynpuf_id,max(length_days) longest from hospital_stays group by 1)"
+  },
+  {
+    "id": 3550,
+    "difficulty": "hard",
+    "question": "Which five nonmissing drug codes were filled by the most distinct patients in 2008? Return drug code and patient count, highest first, ties by ascending code.",
+    "sql": "select prod_srvc_id,count(distinct desynpuf_id) from prescription_drug_events where year(srvc_dt)=2008 and prod_srvc_id is not null group by 1 order by 2 desc,1 limit 5"
+  }
+]

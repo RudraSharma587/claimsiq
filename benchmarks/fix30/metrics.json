@@ -1,0 +1,12 @@
+{
+  "training_stays": 183954,
+  "calibration_stays": 38562,
+  "evaluation_stays": 38501,
+  "auc": 0.667864859811617,
+  "ap": 0.12365668316156672,
+  "brier_before": 0.06127697982914204,
+  "brier_after": 0.06125303327499941,
+  "predicted": 0.06658149495529253,
+  "observed": 0.06727097997454612,
+  "top_decile_lift": 2.308940279797423
+}
